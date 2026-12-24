@@ -8,7 +8,7 @@ SCENARIO ?= two-steaks
 SPEED ?= 1
 export KC_BACKEND_URL ?= http://127.0.0.1:$(KC_PORT)
 
-.PHONY: help install install-vision dev dev-sim dev-backend dev-frontend test test-backend test-frontend test-e2e lint lint-backend lint-frontend typecheck contract contract-check verify-map check-boundaries ci
+.PHONY: help install install-vision install-tts dev dev-sim dev-backend dev-frontend test test-backend test-frontend test-e2e lint lint-backend lint-frontend typecheck contract contract-check verify-map check-boundaries ci
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -17,8 +17,13 @@ install: ## Install backend (base + dev) and frontend dependencies
 	uv sync
 	pnpm -C frontend install
 
+# --inexact: adding one optional extra must not uninstall the other.
 install-vision: ## Also install computer-vision deps (CPU-only torch, Ultralytics, OpenCV)
-	uv sync --extra vision
+	uv sync --inexact --extra vision
+
+install-tts: ## Also install local neural voices (Kokoro-82M on CPU) and download the model (~340 MB)
+	uv sync --inexact --extra tts
+	uv run python -m backend.tts.download
 
 dev: ## Run backend (:$KC_PORT, default 8000) and frontend (:5173) together
 	@trap 'kill 0' EXIT; \
@@ -54,7 +59,7 @@ lint-backend: ## ruff
 lint-frontend: ## eslint + prettier
 	pnpm -C frontend lint
 
-typecheck: ## mypy (shared/core/api) + tsc
+typecheck: ## mypy (shared/core/api/tts) + tsc
 	uv run mypy
 	pnpm -C frontend typecheck
 

@@ -1,5 +1,7 @@
 /** Chooses Mock Mode (level A) or the real transport and HTTP client. */
 import { createHttpClient } from '../api/http-client';
+import { createTtsClient } from '../api/tts-client';
+import { WebAudioPlayer } from '../audio/wav-player';
 import { WebSpeechEngine } from '../audio/web-speech-engine';
 import { setVirtualClock } from '../state/clock';
 import { WebSocketTransport } from '../transport/ws-transport';
@@ -39,5 +41,6 @@ export async function createApp({ scenario, speed }: Mode) {
   }
   const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws';
   const transport = new WebSocketTransport({ url: `${scheme}://${window.location.host}/ws` });
-  return createController({ transport, api: createHttpClient(), engine, mock: null, validate });
+  const localTts = { client: createTtsClient(), player: new WebAudioPlayer() };
+  return createController({ transport, api: createHttpClient(), engine, localTts, mock: null, validate });
 }

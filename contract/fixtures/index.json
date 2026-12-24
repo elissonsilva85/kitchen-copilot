@@ -161,6 +161,14 @@
       "model": "AudioTestRequest"
     },
     {
+      "file": "rest/tts.json",
+      "model": "TtsRequest"
+    },
+    {
+      "file": "rest/tts-status.json",
+      "model": "TtsStatus"
+    },
+    {
       "file": "rest/error.session_running.json",
       "model": "ApiError"
     },
@@ -170,6 +178,10 @@
     },
     {
       "file": "rest/error.camera_unavailable.json",
+      "model": "ApiError"
+    },
+    {
+      "file": "rest/error.tts_unavailable.json",
       "model": "ApiError"
     }
   ],

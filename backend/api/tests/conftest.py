@@ -27,9 +27,11 @@ def context(client: TestClient) -> AppContext:
 
 
 @pytest.fixture(autouse=True)
-def _clean_env(monkeypatch: pytest.MonkeyPatch) -> None:
+def _clean_env(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     for name in ("HOST", "PORT", "VISION", "SCENARIO", "SPEED", "DATA_DIR", "AUTOSTART"):
         monkeypatch.delenv(f"KC_{name}", raising=False)
+    # No model here: a developer's installed voices mustn't be loaded or change what tests see.
+    monkeypatch.setenv("KC_TTS_DIR", str(tmp_path / "tts"))
 
 
 @pytest.fixture

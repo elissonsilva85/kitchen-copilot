@@ -33,6 +33,7 @@ STATUS_BY_CODE = {
     "camera_unavailable": 503,
     "no_frame": 503,
     "vision_unavailable": 503,
+    "tts_unavailable": 503,
     "internal_error": 500,
 }
 

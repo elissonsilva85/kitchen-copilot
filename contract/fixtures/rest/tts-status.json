@@ -1,0 +1,20 @@
+{
+  "available": true,
+  "engine": "kokoro-82m",
+  "voices": {
+    "en-US": [
+      "af_heart",
+      "af_bella",
+      "af_nicole",
+      "af_sarah",
+      "am_michael",
+      "am_fenrir",
+      "am_puck"
+    ],
+    "pt-BR": [
+      "pf_dora",
+      "pm_alex",
+      "pm_santa"
+    ]
+  }
+}

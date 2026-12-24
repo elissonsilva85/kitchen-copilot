@@ -40,6 +40,11 @@ vision = [
     "torch>=2.5",
     "torchvision>=0.20",
 ]
+# Local neural voices (Kokoro-82M on ONNX Runtime, CPU). Model files: `make install-tts`.
+tts = [
+    "kokoro-onnx>=0.5,<0.7",
+    "soundfile>=0.12",
+]
 
 [project.scripts]
 kitchen-copilot = "backend.api.cli:main"
@@ -102,9 +107,19 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # allow typographic characters (×, –
 [tool.mypy]
 python_version = "3.12"
 strict = true
-packages = ["backend.shared", "backend.core", "backend.api"]
+packages = ["backend.shared", "backend.core", "backend.api", "backend.tts"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["shapely.*", "scipy.*", "ulid.*", "cv2.*", "ultralytics.*", "cv2_enumerate_cameras.*"]
+module = [
+    "shapely.*",
+    "scipy.*",
+    "ulid.*",
+    "cv2.*",
+    "ultralytics.*",
+    "cv2_enumerate_cameras.*",
+    "kokoro_onnx.*",
+    "soundfile.*",
+    "onnxruntime.*",
+]
 ignore_missing_imports = true

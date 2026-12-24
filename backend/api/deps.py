@@ -43,6 +43,7 @@ from backend.shared.schemas import (
     ZoneConfig,
 )
 from backend.shared.types import CameraInfo, SourceError, VisionConfig
+from backend.tts import TtsService
 
 log = logging.getLogger(__name__)
 
@@ -72,6 +73,7 @@ class AppContext:
             # The simulator is its own camera. Not saved: the user's real choice stays in settings.
             self.selection = CameraSelection(mode="test")
         self.pipeline = self._create_pipeline()
+        self.tts = TtsService(config.tts_dir)
 
         self.hub = WsHub(self.clock)
         self._dirty = asyncio.Event()
@@ -132,6 +134,7 @@ class AppContext:
 
     async def start(self) -> None:
         await self.pipeline.start()
+        self.tts.warm_up()
         self._unsubscribe = self.pipeline.subscribe(self.engine.on_frame)
         try:
             self._open_camera(self.selection)
@@ -154,6 +157,7 @@ class AppContext:
         await asyncio.gather(*self._tasks, return_exceptions=True)
         self._unsubscribe()
         await self.pipeline.stop()
+        self.tts.close()
 
     async def _every(self, interval_s: float, step: Callable[[], Awaitable[None]]) -> None:
         """Keep a background job alive: timers and alerts must survive any single failure."""
@@ -207,7 +211,7 @@ class AppContext:
                 camera_modes=["browser", "device", "url", "file", "test"],
                 vision=self.vision_kind,
                 detector=self.pipeline.status().inference.model,
-                tts_engines=["browser"],
+                tts_engines=["browser", "server"] if self.tts.available else ["browser"],
             ),
             locale=self.settings.audio.locale,
         )

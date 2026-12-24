@@ -48,6 +48,10 @@ export async function startMockServer({ port, scenario = 'two-steaks', speed = 1
     const error = (status: number, code: string, message: string) =>
       json(status, { error: { code, message, details: {} } });
 
+    if (req.method === 'GET' && path === '/api/tts/status') {
+      json(200, { available: false, engine: 'none', voices: { 'en-US': [], 'pt-BR': [] } });
+      return;
+    }
     if (req.method === 'GET' && path === '/api/frame.jpg') {
       res.writeHead(200, { 'Content-Type': 'image/jpeg' });
       res.end(FRAME);

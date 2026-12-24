@@ -7,9 +7,13 @@ import type {
   ZoneConfig,
 } from '../contract/types.gen';
 import { ApiError, type ApiClient, type DeepPartial } from '../api/client';
+import type { TtsClient } from '../api/tts-client';
 import { AudioQueue } from '../audio/audio-queue';
-import { chime, unlockChime } from '../audio/chime';
+import { unlockAudio } from '../audio/audio-context';
+import { chime } from '../audio/chime';
+import { LocalTtsEngine } from '../audio/local-tts-engine';
 import type { SpeechEngine } from '../audio/speech-engine';
+import type { AudioPlayer } from '../audio/wav-player';
 import type { MockDriver } from '../mock/driver';
 import { observeServerTs, offsetEstimator, serverNow } from '../state/clock';
 import { pendingSteaks } from '../state/selectors';
@@ -19,7 +23,10 @@ import type { RealtimeTransport } from '../transport/types';
 export interface ControllerDeps {
   transport: RealtimeTransport;
   api: ApiClient;
+  /** The browser's speech. */
   engine: SpeechEngine;
+  /** The backend's speech. Absent in Mock and Demo mode, which never call `/api/tts*`. */
+  localTts?: { client: TtsClient; player: AudioPlayer } | null;
   mock: MockDriver | null;
   validate?: (message: unknown) => string | null;
 }
@@ -27,8 +34,19 @@ export interface ControllerDeps {
 export type Controller = ReturnType<typeof createController>;
 
 export function createController(deps: ControllerDeps) {
-  const { transport, api, engine } = deps;
+  const { transport, api, localTts } = deps;
   const store = useStore;
+  const engine: SpeechEngine = localTts
+    ? new LocalTtsEngine({
+        ...localTts,
+        fallback: deps.engine,
+        settings: () => {
+          const { tts, prefs } = store.getState();
+          return { status: tts, choice: prefs.ttsEngine, voices: prefs.localVoices };
+        },
+        onUnavailable: () => store.setState({ tts: null }),
+      })
+    : deps.engine;
   const queue = new AudioQueue({
     engine,
     now: serverNow,
@@ -72,6 +90,11 @@ export function createController(deps: ControllerDeps) {
     store.setState({ recipe, zones, camera: camera?.selection ?? null });
   }
 
+  /** Once per connection. Without an answer (e.g. an older server) the browser speaks. */
+  async function loadTts() {
+    if (localTts) store.setState({ tts: await localTts.client.status().catch(() => null) });
+  }
+
   async function reloadZones() {
     const zones = await run(() => api.getZones());
     if (zones) store.setState({ zones });
@@ -85,7 +108,10 @@ export function createController(deps: ControllerDeps) {
       }) ?? (() => {}),
       transport.onStatus((connection) => {
         store.setState({ connection });
-        if (connection === 'open') void loadSetup();
+        if (connection === 'open') {
+          void loadSetup();
+          void loadTts();
+        }
         // A new connection restarts the handshake (and possibly the server's clock).
         if (connection === 'reconnecting') {
           store.setState({ hello: null });
@@ -115,7 +141,7 @@ export function createController(deps: ControllerDeps) {
 
   function unlockVoice() {
     engine.unlock();
-    unlockChime();
+    unlockAudio();
     store.setState({ voiceUnlocked: true });
   }
 
@@ -141,6 +167,8 @@ export function createController(deps: ControllerDeps) {
   return {
     api,
     engine,
+    /** Whether this page can use a backend voice at all (not whether it's installed). */
+    hasLocalTts: Boolean(localTts),
     mock: deps.mock,
     queue,
     start,

@@ -3,7 +3,7 @@
 > Status: **FROZEN — protocol v1.0 (Phase 1, 2026-12-24).** This file (`docs/CONTRACT.md`) is the canonical contract.
 > Change it only through a contract change request (CCR, see `docs/ARCHITECTURE.md` → "Parallel work").
 > Approved defaults reflected here: `camera.mode = "browser"` (primary), timers run through occlusion (§5), no auto early flip (`allow_early_flip = false`), global `POST /api/session/undo`, `audio.locale = "en-US"` default with `pt-BR` as the second locale.
-> Additive changes since the freeze (protocol stays 1.0): `InferenceStatus.error` (vision CCR 002); `pt-BR` prompts; `skip_step` semantics on the last step written down.
+> Additive changes since the freeze (protocol stays 1.0): `InferenceStatus.error` (vision CCR 002); `pt-BR` prompts; `skip_step` semantics on the last step written down; server speech, `POST /api/tts` and `GET /api/tts/status` (endpoints 22 and 23, error `tts_unavailable`).
 > Source of truth in code: `backend/shared/schemas.py` (wire models) and `backend/shared/types.py` + `protocols.py` (internal Python interfaces). They match **§7 Type reference**.
 > Generated artifacts: `contract/schema/contract.schema.json`, `frontend/src/contract/types.gen.ts`.
 
@@ -68,6 +68,7 @@ Full snapshots, not deltas (≤ 10 steaks → < 8 KB).
   "locale": "en-US"
 }
 ```
+`capabilities.tts_engines` also contains `"server"` when the server can synthesize speech (§2.3 #22).
 
 ### 1.5 `state` — `SessionState`
 ```json
@@ -174,7 +175,7 @@ Every non-2xx response:
 | 404 | `not_found`, `recipe_not_found`, `steak_not_found` |
 | 409 | `session_running`, `session_not_running`, `invalid_action`, `mode_mismatch`, `ingest_busy` |
 | 422 | `validation_error` (`details.errors` = pydantic error list), `zones_invalid`, `source_invalid` |
-| 503 | `camera_unavailable`, `no_frame`, `vision_unavailable` |
+| 503 | `camera_unavailable`, `no_frame`, `vision_unavailable`, `tts_unavailable` |
 | 500 | `internal_error` |
 
 ### 2.2 Endpoint index
@@ -202,8 +203,10 @@ Every non-2xx response:
 | 19 | `GET /api/frame.jpg` | – | `image/jpeg` (latest frame, for ROI calibration) |
 | 20 | `GET /api/stream.mjpg` | – | `multipart/x-mixed-replace; boundary=frame` |
 | 21 | `POST /api/audio/test` | `AudioTestRequest` | `204 No Content` |
+| 22 | `POST /api/tts` | `TtsRequest` | `audio/wav` |
+| 23 | `GET /api/tts/status` | – | `TtsStatus` |
 
-Endpoint-specific errors: 3 → 409 `session_running`; 4/5/6/8/9 → 409 `session_not_running`; 9 → 404 `steak_not_found`, 409 `invalid_action`; 11 → 404 `recipe_not_found`; 13 → 409 `session_running`, 422 `zones_invalid`; 18 → 422 `source_invalid`, 503 `camera_unavailable`; 19 → 503 `no_frame`; 20 → 409 `mode_mismatch` (browser mode, whose video is local).
+Endpoint-specific errors: 3 → 409 `session_running`; 4/5/6/8/9 → 409 `session_not_running`; 9 → 404 `steak_not_found`, 409 `invalid_action`; 11 → 404 `recipe_not_found`; 13 → 409 `session_running`, 422 `zones_invalid`; 18 → 422 `source_invalid`, 503 `camera_unavailable`; 19 → 503 `no_frame`; 20 → 409 `mode_mismatch` (browser mode, whose video is local); 22 → 503 `tts_unavailable`, 422 `validation_error` (also a voice that doesn't speak `lang`).
 
 ### 2.3 Examples (request → response)
 
@@ -325,6 +328,20 @@ Omitted fields take the defaults shown in `Settings.camera`. The `CameraState` r
 
 **21 `POST /api/audio/test`**: request `{ "locale": "pt-BR" }` or `{ "locale": null }` → 204, and an `audio` event with key `test` is broadcast.
 
+**22 `POST /api/tts`**: one line, spoken by a local neural voice (Kokoro-82M, the optional `tts` extra). The reply is a mono 16-bit WAV file. `voice` may be omitted or `null` (the language's default); `speed` is 0.5–2.0 (default 1); `text` is 1–500 characters. Repeated requests are answered from an in-memory cache.
+```json
+{ "text": "Vire o Bife #1 agora.", "lang": "pt-BR", "voice": "pf_dora", "speed": 1.0 }
+```
+Without the extra or its model files: 503
+```json
+{ "error": { "code": "tts_unavailable", "message": "Kokoro model files are missing (kokoro-v1.0.onnx, voices-v1.0.bin): run `make install-tts`.", "details": {} } }
+```
+**23 `GET /api/tts/status`** (always 200). Voice lists are ordered, default first, and empty when unavailable (`engine: "none"`).
+```json
+{ "available": true, "engine": "kokoro-82m", "voices": { "en-US": ["af_heart", "af_bella", "af_nicole", "af_sarah", "am_michael", "am_fenrir", "am_puck"], "pt-BR": ["pf_dora", "pm_alex", "pm_santa"] } }
+```
+Speaking the `audio` events is the client's job either way: it uses this endpoint when it's available and the user chose it, and the browser's own speech otherwise.
+
 ---
 
 ## 3. WebSocket `GET /ws/ingest` (browser camera mode)
@@ -400,7 +417,7 @@ Threading: implementations may use threads/processes internally, but `subscribe`
 ## 6. Fixtures (frozen)
 `contract/fixtures/index.json` lists every fixture with the model it must validate against.
 - `messages/` (full WS envelopes): `hello`, `state.idle`, `state.cooking` (= §1.5), `state.flip-due`, `audio.flip-now`, `audio.flip-now.pt-BR`, `event.track-rebound`, `status`, `error`, `pong`.
-- `rest/` (bodies): `health`, `session-start`, `recipes`, `recipe.pan-seared-steak`, `zones`, `zones.uncalibrated`, `settings` (= the code defaults), `settings.patch`, `cameras`, `cameras.wsl2`, `camera-state`, `camera-selection.{browser,device-index,device-key,url-http,url-rtsp,file,test}`, `steak-action.<action>` (8), `audio-test`, `error.{session_running,validation_error,camera_unavailable}`.
+- `rest/` (bodies): `health`, `session-start`, `recipes`, `recipe.pan-seared-steak`, `zones`, `zones.uncalibrated`, `settings` (= the code defaults), `settings.patch`, `cameras`, `cameras.wsl2`, `camera-state`, `camera-selection.{browser,device-index,device-key,url-http,url-rtsp,file,test}`, `steak-action.<action>` (8), `audio-test`, `tts`, `tts-status`, `error.{session_running,validation_error,camera_unavailable,tts_unavailable}`.
 - `invalid/`: payloads that **must be rejected** (pixel coordinates, out-of-frame box, self-intersecting / 2-point polygon, device with both or neither of index/key, bad URL scheme, bad file extension, unknown action, unknown settings key).
 
 Checked by `backend/shared/tests/test_contract_fixtures.py` (pydantic, including byte-exact round-trips of server output) and `frontend/src/contract/contract.test.ts` (Ajv against `contract/schema/contract.schema.json`). Generated artifacts are kept in sync by `uv run python scripts/export_contract.py` (`--check` in CI).
@@ -503,4 +520,7 @@ interface Settings {
   camera: CameraSelection;
 }
 interface AudioTestRequest { locale: string | null }
+type TtsLang = "en-US" | "pt-BR";
+interface TtsRequest { text: string; lang: TtsLang; voice?: string | null; speed?: number }
+interface TtsStatus { available: boolean; engine: "kokoro-82m" | "none"; voices: Record<TtsLang, string[]> }
 ```

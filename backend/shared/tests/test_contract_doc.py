@@ -31,4 +31,4 @@ def test_documented_protocol_version_matches_code() -> None:
 
 def test_documented_endpoint_count() -> None:
     rows = re.findall(r"^\| \d+ \| `(GET|POST|PUT|PATCH|DELETE) ", TEXT, flags=re.M)
-    assert len(rows) == 21
+    assert len(rows) == 23

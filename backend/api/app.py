@@ -22,6 +22,7 @@ from backend.api.routers import (
     settings,
     steaks,
     stream,
+    tts,
     ws,
     zones,
 )
@@ -51,7 +52,7 @@ def create_app(config: AppConfig | None = None) -> FastAPI:
     )
     app.add_middleware(CORSMiddleware, allow_origins=DEV_ORIGINS, allow_methods=["*"], allow_headers=["*"])
     install_error_handlers(app)
-    for module in (health, session, steaks, recipes, zones, settings, camera, stream, audio):
+    for module in (health, session, steaks, recipes, zones, settings, camera, stream, audio, tts):
         app.include_router(module.router, prefix="/api")
     app.include_router(ws.router)
     app.include_router(ingest.router)

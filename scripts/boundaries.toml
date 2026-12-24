@@ -8,7 +8,7 @@ base = "phase-1-contract"   # git tag/commit the agent branches start from
 owned = ["backend/vision/**"]
 
 [agents.core-api]
-owned = ["backend/core/**", "backend/api/**", "recipes/**"]
+owned = ["backend/core/**", "backend/api/**", "backend/tts/**", "recipes/**"]
 
 [agents.frontend]
 owned = ["frontend/**"]

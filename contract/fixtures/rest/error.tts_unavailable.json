@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "tts_unavailable",
+    "message": "Kokoro model files are missing (kokoro-v1.0.onnx, voices-v1.0.bin): run `make install-tts`.",
+    "details": {}
+  }
+}

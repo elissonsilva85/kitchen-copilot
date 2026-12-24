@@ -29,7 +29,12 @@ async function launch(args: string[], env: Record<string, string> = {}): Promise
       dataDir,
       ...args,
     ],
-    { cwd: resolve('..'), env: { ...process.env, ...env }, stdio: ['ignore', 'ignore', 'inherit'] },
+    // An empty voice directory: these tests listen to the (fake) browser speech, installed Kokoro or not.
+    {
+      cwd: resolve('..'),
+      env: { ...process.env, KC_TTS_DIR: dataDir, ...env },
+      stdio: ['ignore', 'ignore', 'inherit'],
+    },
   );
   server = child;
   await expect(async () => {

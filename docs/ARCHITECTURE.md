@@ -26,7 +26,7 @@ The interface between the parts is frozen in [`CONTRACT.md`](CONTRACT.md).
                  ┌─────────────── frontend (React + TypeScript + Tailwind, Vite) ───────────────┐
                  │ video (<video> getUserMedia | <img> MJPEG) · canvas overlays (boxes, IDs,     │
                  │ corner timers) · ROI editor · next-action banner · checklist · controls       │
-                 │ audio queue → Web Speech API (pluggable) + chime + captions                   │
+                 │ audio queue → Web Speech API or backend Kokoro voice + chime + captions       │
                  └───────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -52,6 +52,10 @@ machine). Everything after the frame source is identical for every mode.
 - **All geometry is normalized** to `[0, 1]`, so resolution changes never break overlays or zones.
 - **The core is pure Python** (no OpenCV/torch, injected clock), so it's fully testable with scripted detections.
 - **WebSocket = server push; REST = every mutation.** The one exception is `/ws/ingest` (binary frames).
+
+**Speech.** The core only writes the text (`audio` events); the client speaks it. With the optional `tts`
+extra the backend also synthesizes WAV (`POST /api/tts`, Kokoro-82M on its own thread, LRU cache), which
+the UI prefers, falling back to the browser's speech. Mock and Demo mode never call the server.
 
 ## 4. Robustness
 
@@ -83,6 +87,7 @@ The full list of binding rules is in [`CONTRACT.md` §5](CONTRACT.md#5-behaviora
 | `backend/vision/` | Vision | frame sources, detector (YOLO-World), filters, ByteTrack, quality metrics, dev tools |
 | `backend/core/` | Core/API | identity, zones, recipe state machine, timers, flip detection, announcer, simulator |
 | `backend/api/` | Core/API | FastAPI app, REST, WebSockets, MJPEG, ingest, CLI |
+| `backend/tts/` | Core/API | optional local speech (Kokoro-82M): model download, synthesis, cache |
 | `recipes/` | Core/API | recipes as YAML data (zones, params, steps, voice prompts per locale) |
 | `frontend/` | Frontend | React UI, Mock Mode (`frontend/src/contract/` is **frozen**, generated) |
 | `contract/` | **frozen** | generated JSON Schema + example fixtures shared by both sides |

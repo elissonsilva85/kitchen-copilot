@@ -65,6 +65,12 @@
     "SystemStatus": {
       "$ref": "#/definitions/SystemStatus"
     },
+    "TtsRequest": {
+      "$ref": "#/definitions/TtsRequest"
+    },
+    "TtsStatus": {
+      "$ref": "#/definitions/TtsStatus"
+    },
     "ZoneConfig": {
       "$ref": "#/definitions/ZoneConfig"
     }
@@ -2842,6 +2848,84 @@
         "allow_early_flip"
       ],
       "title": "TrackingSettings",
+      "type": "object"
+    },
+    "TtsRequest": {
+      "additionalProperties": false,
+      "description": "``POST /api/tts``: one line to speak. The reply is ``audio/wav``.",
+      "properties": {
+        "text": {
+          "maxLength": 500,
+          "minLength": 1,
+          "type": "string"
+        },
+        "lang": {
+          "enum": [
+            "en-US",
+            "pt-BR"
+          ],
+          "type": "string"
+        },
+        "voice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "speed": {
+          "default": 1.0,
+          "maximum": 2.0,
+          "minimum": 0.5,
+          "type": "number"
+        }
+      },
+      "required": [
+        "text",
+        "lang"
+      ],
+      "title": "TtsRequest",
+      "type": "object"
+    },
+    "TtsStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "engine": {
+          "enum": [
+            "kokoro-82m",
+            "none"
+          ],
+          "type": "string"
+        },
+        "voices": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "propertyNames": {
+            "enum": [
+              "en-US",
+              "pt-BR"
+            ]
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "available",
+        "engine",
+        "voices"
+      ],
+      "title": "TtsStatus",
       "type": "object"
     },
     "UndoAction": {

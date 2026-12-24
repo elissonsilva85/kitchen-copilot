@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel, model_validator
+from pydantic import BaseModel, ConfigDict, Field, RootModel, StringConstraints, model_validator
 
 PROTOCOL_VERSION = "1.0"
 PROTOCOL_MAJOR = 1
@@ -457,6 +457,26 @@ class AudioTestRequest(ContractModel):
     locale: Locale | None = None
 
 
+# --------------------------------------------------------------------------- REST: server speech
+
+TtsLang = Literal["en-US", "pt-BR"]
+
+
+class TtsRequest(ContractModel):
+    """``POST /api/tts``: one line to speak. The reply is ``audio/wav``."""
+
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    lang: TtsLang
+    voice: str | None = None  # default: the language's first voice
+    speed: Annotated[float, Field(ge=0.5, le=2.0)] = 1.0
+
+
+class TtsStatus(ContractModel):
+    available: bool
+    engine: Literal["kokoro-82m", "none"]
+    voices: dict[TtsLang, list[str]]  # default first; empty lists when unavailable
+
+
 # --------------------------------------------------------------------------- REST: steak actions
 
 
@@ -780,6 +800,8 @@ EXPORTED_MODELS: tuple[tuple[type[BaseModel], Literal["validation", "serializati
     (CameraState, "serialization"),
     (StartSessionRequest, "validation"),
     (AudioTestRequest, "validation"),
+    (TtsRequest, "validation"),
+    (TtsStatus, "serialization"),
     (SteakActionRequest, "validation"),
     (CameraSelectionRequest, "validation"),
 )

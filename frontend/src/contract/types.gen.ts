@@ -60,6 +60,8 @@ export interface ContractIndex {
   StartSessionRequest?: StartSessionRequest;
   SteakActionRequest?: SteakActionRequest;
   SystemStatus?: SystemStatus;
+  TtsRequest?: TtsRequest;
+  TtsStatus?: TtsStatus;
   ZoneConfig?: ZoneConfig;
 }
 /**
@@ -903,6 +905,29 @@ export interface DismissAction {
 export interface SwapWithAction {
   action: 'swap_with';
   other_steak_id: string;
+}
+/**
+ * ``POST /api/tts``: one line to speak. The reply is ``audio/wav``.
+ *
+ * This interface was referenced by `ContractIndex`'s JSON-Schema
+ * via the `definition` "TtsRequest".
+ */
+export interface TtsRequest {
+  text: string;
+  lang: 'en-US' | 'pt-BR';
+  voice?: string | null;
+  speed?: number;
+}
+/**
+ * This interface was referenced by `ContractIndex`'s JSON-Schema
+ * via the `definition` "TtsStatus".
+ */
+export interface TtsStatus {
+  available: boolean;
+  engine: 'kokoro-82m' | 'none';
+  voices: {
+    [k: string]: string[] | undefined;
+  };
 }
 /**
  * This interface was referenced by `ContractIndex`'s JSON-Schema

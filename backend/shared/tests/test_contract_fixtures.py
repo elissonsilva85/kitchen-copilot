@@ -30,6 +30,7 @@ RESPONSE_MODELS = {
     "CameraList",
     "CameraState",
     "ApiError",
+    "TtsStatus",
 }
 
 

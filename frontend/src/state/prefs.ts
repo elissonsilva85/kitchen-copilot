@@ -2,6 +2,10 @@
 export interface Prefs {
   /** Chosen voice URI per locale. */
   voices: Record<string, string>;
+  /** `kokoro`: the backend's neural voice when it has one. */
+  ttsEngine: 'kokoro' | 'browser';
+  /** Chosen backend voice per locale. */
+  localVoices: Record<string, string>;
   rate: number;
   volume: number;
   muted: boolean;
@@ -13,6 +17,8 @@ export interface Prefs {
 const KEY = 'kc.prefs.v1';
 export const DEFAULT_PREFS: Prefs = {
   voices: {},
+  ttsEngine: 'kokoro',
+  localVoices: {},
   rate: 1,
   volume: 1,
   muted: false,

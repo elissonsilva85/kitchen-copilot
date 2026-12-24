@@ -40,6 +40,8 @@ CONTRACT_ENDPOINTS = {
     ("get", "/api/frame.jpg"),
     ("get", "/api/stream.mjpg"),
     ("post", "/api/audio/test"),
+    ("post", "/api/tts"),
+    ("get", "/api/tts/status"),
 }
 
 
@@ -60,7 +62,7 @@ def wait_for(condition: Callable[[], bool], timeout_s: float = 5) -> None:
 def test_openapi_lists_exactly_the_contract(client: TestClient) -> None:
     paths = client.get("/openapi.json").json()["paths"]
     assert {(method, path) for path, ops in paths.items() for method in ops} == CONTRACT_ENDPOINTS
-    assert len(CONTRACT_ENDPOINTS) == 21
+    assert len(CONTRACT_ENDPOINTS) == 23
 
 
 def test_health(client: TestClient) -> None:

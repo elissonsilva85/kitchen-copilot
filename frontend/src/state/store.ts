@@ -9,6 +9,7 @@ import type {
   SessionState,
   Settings,
   SystemStatus,
+  TtsStatus,
   ZoneConfig,
 } from '../contract/types.gen';
 import type { ConnectionStatus } from '../transport/types';
@@ -42,6 +43,8 @@ export interface Store {
   hello: Hello | null;
   session: SessionState | null;
   status: SystemStatus | null;
+  /** The backend's speech engine; `null` before it answered, and always in Mock Mode. */
+  tts: TtsStatus | null;
   settings: Settings | null;
   /** The source in use. `settings.camera` is only the saved one (the simulator uses its own). */
   camera: CameraSelection | null;
@@ -72,6 +75,7 @@ export const useStore = create<Store>()((set, get) => ({
   hello: null,
   session: null,
   status: null,
+  tts: null,
   settings: null,
   camera: null,
   recipe: null,

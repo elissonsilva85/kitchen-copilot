@@ -33,7 +33,8 @@ Several steaks can be at different stages at the same time. Each one keeps its o
   detection plus ByteTrack tracking, at 3–5 FPS on a CPU. Hands and tongs are detected too, so
   covering a steak while you flip it doesn't confuse the timers.
 - **Zones.** You draw three regions on the video (Prep, Sear, Baste). A steak moving between zones drives its recipe.
-- **Voice.** The browser's built-in speech (Web Speech API), plus a chime and on-screen captions.
+- **Voice.** The browser's built-in speech (Web Speech API) or an optional local neural voice
+  ([Kokoro-82M](#local-neural-voice-optional)), plus a chime and on-screen captions.
   English by default, Brazilian Portuguese included (Settings → language).
 - **Recipes are data.** Steps, zones, timer presets and voice prompts live in YAML files under `recipes/`.
 
@@ -65,10 +66,26 @@ No camera or steak at hand? Watch a simulated cook, ten times faster than real l
 make dev-sim SCENARIO=two-steaks SPEED=10
 ```
 
-The simulator, the UI and the tests don't need the vision extra: plain `uv sync` (or `make install`) is
-lighter. It also *removes* the extra if it was installed; the app then starts with detection off and says so.
+The simulator, the UI and the tests don't need the vision or tts extras: plain `uv sync` (or `make install`)
+is lighter. It also *removes* the extras if they were installed; the app then starts with detection off and
+says so, and speaks with the browser's voice. (`make install-vision` and `make install-tts` keep each other.)
 
 Other useful commands: `make ci` (all checks), `make test-e2e` (browser tests). See `make help`.
+
+### Local neural voice (optional)
+
+```bash
+make install-tts    # the tts extra, plus the model and voices (about 340 MB, once)
+make dev            # restart the backend if it was running
+```
+
+The backend then speaks with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) on the CPU, fully
+offline, in English and Brazilian Portuguese. Pick the voice in **Settings → Audio**, or switch back to
+**Browser Voice** there. The model is kept in `~/.cache/kitchen-copilot/kokoro/` (change it with `KC_TTS_DIR`).
+
+A new line takes a second or a few to synthesize; repeated ones are cached and start at once. If the
+server can't deliver (not installed, an error, more than 6 s), the browser's voice takes over. The model
+needs about 0.5 GB of RAM. The public demo and Mock Mode always use the browser's voice.
 
 ### If steaks aren't detected
 
@@ -98,3 +115,6 @@ away from heat, steam and grease, and never leave a hot stove unattended.
 AGPL-3.0 licensed, so this whole project uses the same license. You're free to use, study, modify
 and share it. If you offer a modified version as a network service, you must share its source code
 under the same license.
+
+The optional neural voice uses the Kokoro-82M weights (Apache-2.0), kokoro-onnx (MIT), and phonemizer
+with espeak-ng (both GPL-3.0).
