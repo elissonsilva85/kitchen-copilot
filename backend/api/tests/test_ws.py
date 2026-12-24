@@ -46,7 +46,7 @@ def test_hello_then_state_with_increasing_seq(client: TestClient) -> None:
     assert [m.type for m in messages[:2]] == ["hello", "state"]
     assert [m.seq for m in messages] == list(range(6))
     hello = messages[0].payload
-    assert hello.capabilities.vision == "sim" and hello.locale == "en-US"
+    assert hello.capabilities.vision == "sim" and hello.locale == "pt-BR"
     assert hello.session_id == messages[1].payload.session.id
 
 

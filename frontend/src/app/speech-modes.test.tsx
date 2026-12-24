@@ -102,14 +102,14 @@ describe('with the real backend', () => {
     act(() => controller.unlockVoice());
 
     let n = 0;
-    const say = (text: string, priority: AudioEvent['priority'] = 'normal') => {
+    const say = (text: string, priority: AudioEvent['priority'] = 'normal', locale = 'en-US') => {
       const now = Date.now();
       const payload: AudioEvent = {
         id: `01JH0Z4M2C3D4E5F6G7H8J9K${String(++n).padStart(2, '0')}`,
         key: 'flip_now',
         params: {},
         text,
-        locale: 'en-US',
+        locale,
         priority,
         chime: priority === 'urgent',
         steak_ids: [],
@@ -130,9 +130,17 @@ describe('with the real backend', () => {
     t.say('Flip Steak #1 now.', 'urgent');
     t.say('Flip Steak #2 now.', 'urgent');
     await vi.waitFor(() => expect(t.audio.played).toEqual(['Flip Steak #1 now.', 'Flip Steak #2 now.']));
-    expect(t.posts()[0]).toEqual({ text: 'Flip Steak #1 now.', lang: 'en-US', voice: null, speed: 1 });
+    expect(t.posts()[0]).toEqual({ text: 'Flip Steak #1 now.', lang: 'en-US', voice: null, speed: 1.3 });
     expect(t.audio.spoken).toEqual([]);
     expect(t.statusQueries()).toBe(1);
+  });
+
+  it('defaults to Dora at 1.3x for Portuguese', async () => {
+    const t = await setup();
+    await vi.waitFor(() => expect(useStore.getState().tts).not.toBeNull());
+    t.say('Vire o Bife #1 agora.', 'urgent', 'pt-BR');
+    await vi.waitFor(() => expect(t.audio.played).toHaveLength(1));
+    expect(t.posts()[0]).toMatchObject({ lang: 'pt-BR', voice: 'pf_dora', speed: 1.3 });
   });
 
   it('falls back to the browser voice when a line fails, and tries the server again next time', async () => {
@@ -179,10 +187,10 @@ describe('with the real backend', () => {
     expect(screen.getByLabelText('Voice engine')).toHaveValue('kokoro');
     expect(screen.queryByRole('option', { name: 'Web English (en-US)' })).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Voice'), { target: { value: 'am_michael' } });
-    fireEvent.change(screen.getByLabelText(/Speed/), { target: { value: '1.3' } });
+    fireEvent.change(screen.getByLabelText(/Speed/), { target: { value: '1.5' } });
     t.say('With Michael.');
     await vi.waitFor(() => expect(t.audio.played).toHaveLength(1));
-    expect(t.posts()[0]).toMatchObject({ voice: 'am_michael', speed: 1.3 });
+    expect(t.posts()[0]).toMatchObject({ voice: 'am_michael', speed: 1.5 });
 
     fireEvent.click(screen.getByRole('checkbox', { name: 'Mute' }));
     t.say('Muted.');

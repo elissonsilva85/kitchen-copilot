@@ -2,7 +2,7 @@
 
 > Status: **FROZEN — protocol v1.0 (Phase 1, 2026-12-24).** This file (`docs/CONTRACT.md`) is the canonical contract.
 > Change it only through a contract change request (CCR, see `docs/ARCHITECTURE.md` → "Parallel work").
-> Approved defaults reflected here: `camera.mode = "browser"` (primary), timers run through occlusion (§5), no auto early flip (`allow_early_flip = false`), global `POST /api/session/undo`, `audio.locale = "en-US"` default with `pt-BR` as the second locale.
+> Approved defaults reflected here: `camera.mode = "browser"` (primary), timers run through occlusion (§5), no auto early flip (`allow_early_flip = false`), global `POST /api/session/undo`, `audio.locale = "pt-BR"` default (`en-US` until the server-speech change) with `en-US` as the fallback locale.
 > Additive changes since the freeze (protocol stays 1.0): `InferenceStatus.error` (vision CCR 002); `pt-BR` prompts; `skip_step` semantics on the last step written down; server speech, `POST /api/tts` and `GET /api/tts/status` (endpoints 22 and 23, error `tts_unavailable`).
 > Source of truth in code: `backend/shared/schemas.py` (wire models) and `backend/shared/types.py` + `protocols.py` (internal Python interfaces). They match **§7 Type reference**.
 > Generated artifacts: `contract/schema/contract.schema.json`, `frontend/src/contract/types.gen.ts`.
@@ -131,7 +131,7 @@ Rules:
 }
 ```
 `priority`: `info < normal < urgent`. Urgent preempts current speech, normal queues, info is dropped if the queue is busy. Clients drop `expires_at < server_now` and dedupe by `id`. `text` is already rendered in `locale`.
-**Locales:** `en-US` (default, always complete) and `pt-BR` (added in Phase 3; additive, non-breaking). `locale` is a BCP-47 tag. When the requested locale lacks a key, the server falls back to `en-US` for that event and sets `locale: "en-US"` on it, so the client picks a matching voice. The steak name inside `text` is localized too ("Steak #1" / "Bife #1"). The `Steak.label` UI field stays English in v1. pt-BR example: `{ "key": "flip_now", "text": "Vire o Bife #1 e o #2 agora.", "locale": "pt-BR", ... }`.
+**Locales:** `en-US` (always complete, the fallback) and `pt-BR` (added in Phase 3, the default setting). `locale` is a BCP-47 tag. When the requested locale lacks a key, the server falls back to `en-US` for that event and sets `locale: "en-US"` on it, so the client picks a matching voice. The steak name inside `text` is localized too ("Steak #1" / "Bife #1"). The `Steak.label` UI field stays English in v1. pt-BR example: `{ "key": "flip_now", "text": "Vire o Bife #1 e o #2 agora.", "locale": "pt-BR", ... }`.
 Keys (v1): `session_started`, `zones_missing`, `steaks_seen`, `step_started`, `pre_alert`, `flip_now`, `flipped`, `move_now`, `moved`, `done`, `reminder`, `lost`, `found`, `unexpected_zone`, `camera_lost`, `camera_restored`, `scene_degraded`, `test`.
 
 ### 1.7 `event` — `DomainEvent`
@@ -277,7 +277,7 @@ Zone IDs must equal the active recipe's zone IDs (422 `zones_invalid`). A zone w
 {
   "recipe_id": "pan-seared-steak",
   "recipe_params": { "pan-seared-steak": { "sear_per_side_s": 150, "baste_s": 60 } },
-  "audio": { "locale": "en-US", "pre_alert_s": 15, "reminder_interval_s": 20, "reminder_max": 3, "announce_detections": true },
+  "audio": { "locale": "pt-BR", "pre_alert_s": 15, "reminder_interval_s": 20, "reminder_max": 3, "announce_detections": true },
   "detection": {
     "target_prompts": ["steak", "raw steak", "seared steak"],
     "occluder_prompts": ["hand", "tongs", "spatula"],

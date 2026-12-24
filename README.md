@@ -35,7 +35,7 @@ Several steaks can be at different stages at the same time. Each one keeps its o
 - **Zones.** You draw three regions on the video (Prep, Sear, Baste). A steak moving between zones drives its recipe.
 - **Voice.** The browser's built-in speech (Web Speech API) or an optional local neural voice
   ([Kokoro-82M](#local-neural-voice-optional)), plus a chime and on-screen captions.
-  English by default, Brazilian Portuguese included (Settings → language).
+  Brazilian Portuguese by default, English included (Settings → language); the public demo speaks English.
 - **Recipes are data.** Steps, zones, timer presets and voice prompts live in YAML files under `recipes/`.
 
 Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and

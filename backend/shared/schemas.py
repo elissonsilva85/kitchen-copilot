@@ -734,7 +734,7 @@ class CameraState(ContractModel):
 
 
 class AudioSettings(ContractModel):
-    locale: Locale = "en-US"
+    locale: Locale = "pt-BR"
     pre_alert_s: Annotated[int, Field(ge=0, le=120)] = 15
     reminder_interval_s: Annotated[int, Field(ge=5, le=300)] = 20
     reminder_max: Annotated[int, Field(ge=0, le=10)] = 3

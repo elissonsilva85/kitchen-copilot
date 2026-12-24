@@ -7,7 +7,7 @@
     }
   },
   "audio": {
-    "locale": "en-US",
+    "locale": "pt-BR",
     "pre_alert_s": 15,
     "reminder_interval_s": 20,
     "reminder_max": 3,

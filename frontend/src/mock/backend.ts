@@ -95,6 +95,7 @@ export class MockBackend {
   ) {
     const saved = JSON.parse(store?.getItem(STORE_KEY) ?? '{}') as Persisted;
     const fresh = structuredClone(settingsFixture) as Settings;
+    fresh.audio.locale = 'en-US'; // the public demo is in English, whatever the app's default
     fresh.recipe_params[RECIPE.id] = { ...scenario.params };
     this.settings = mergePatch(fresh, saved.settings ?? {}) as Settings;
     this.zones = saved.zones ?? {};

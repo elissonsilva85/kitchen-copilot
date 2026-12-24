@@ -18,8 +18,8 @@ const KEY = 'kc.prefs.v1';
 export const DEFAULT_PREFS: Prefs = {
   voices: {},
   ttsEngine: 'kokoro',
-  localVoices: {},
-  rate: 1,
+  localVoices: { 'pt-BR': 'pf_dora' },
+  rate: 1.3,
   volume: 1,
   muted: false,
   theme: 'dark',

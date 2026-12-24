@@ -99,7 +99,7 @@ def test_approved_defaults() -> None:
     s = schemas.Settings()
     assert s.camera.mode == "browser"  # decision 2: browser camera is primary
     assert s.tracking.allow_early_flip is False  # decision 4: no auto early flips
-    assert s.audio.locale == "en-US"  # decision 5: en-US default
+    assert s.audio.locale == "pt-BR"  # the owner's choice; en-US stays the prompts' fallback
     assert s.tracking.exit_confirm_ms == 3000
     assert s.tracking.occlusion_grace_ms == 3000
 

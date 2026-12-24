@@ -49,7 +49,9 @@ def hand(over: BBox) -> Detection:
 
 
 def make_settings(**sections: dict[str, object]) -> Settings:
+    """The defaults, speaking English: that's what the tests' expected sentences are in."""
     base = Settings().model_dump()
+    base["audio"]["locale"] = "en-US"
     for name, values in sections.items():
         base[name] = {**base[name], **values}
     return Settings.model_validate(base)
@@ -71,7 +73,7 @@ class Kitchen:
         self.errors: list[ErrorPayload] = []
         self.engine = SessionEngine(
             recipe,
-            settings or Settings(),
+            settings or make_settings(),
             self.clock,
             EngineListener(self.events.append, self.audio.append, self.errors.append),
             locales,
