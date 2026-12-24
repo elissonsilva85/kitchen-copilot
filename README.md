@@ -46,12 +46,13 @@ Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and
 Requirements: Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node.js 20.19+ with [pnpm](https://pnpm.io/).
 
 ```bash
-pnpm -C frontend install    # frontend
-uv sync --extra vision      # backend + CPU-only PyTorch, Ultralytics, OpenCV
-make dev                    # backend on :8000 + UI on http://localhost:5173
+./install.sh    # backend, frontend, vision (CPU-only PyTorch), neural voice and their models
+make dev        # backend on :8000 + UI on http://localhost:5173
 ```
 
-Port 8000 taken? `make dev KC_PORT=8010`. The first start downloads the detector (about 26 MB) to `models/`.
+Smaller install: `./install.sh --no-vision --no-tts` (enough for the simulator below).
+
+Port 8000 taken? `make dev KC_PORT=8010`. The detector (about 26 MB) is kept in `models/`.
 
 Then, in Chrome or Edge:
 
