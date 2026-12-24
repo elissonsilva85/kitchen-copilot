@@ -1,0 +1,11 @@
+name: occlusion-before-due
+description: "A hand covers the steak 1:00 into a 2:30 sear. Nothing may change."
+duration_s: 150
+objects:
+  - id: a
+    keyframes:
+      - { t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 4, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 5, bbox: [0.40, 0.30, 0.11, 0.09] }
+    dropouts: [{ t: 65, dur: 4, cause: hand }]
+    appearance: [{ t: 0, brown: 0.1 }, { t: 66, brown: 0.7 }]

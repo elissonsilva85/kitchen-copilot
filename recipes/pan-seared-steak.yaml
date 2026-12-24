@@ -1,0 +1,40 @@
+# Flagship recipe. Format: recipes/README.md and docs/CONTRACT.md §2.3 #11.
+id: pan-seared-steak
+version: 1
+name: Pan-seared steak
+description: Sear both sides on a griddle, then butter-baste in a finishing pan.
+object: { label: Steak }
+
+zones:
+  - { id: prep, label: Prep / Raw, color: "#60A5FA", cooking: false }
+  - { id: sear, label: Sear / Griddle, color: "#F97316", cooking: true }
+  - { id: baste, label: Baste / Pan, color: "#FACC15", cooking: true }
+
+params:
+  - { id: sear_per_side_s, label: Sear time per side, unit: s, default: 150, min: 30, max: 600, step: 15, presets: [120, 150, 180] }
+  - { id: baste_s, label: Baste time, unit: s, default: 60, min: 15, max: 300, step: 15, presets: [45, 60, 90] }
+
+steps:
+  - { id: wait, label: Waiting, zone_id: prep, kind: hold }
+  - { id: sear_side_1, label: Sear side 1, zone_id: sear, kind: timed, duration_param: sear_per_side_s, side: 1, on_complete: { action: flip } }
+  - { id: sear_side_2, label: Sear side 2, zone_id: sear, kind: timed, duration_param: sear_per_side_s, side: 2, on_complete: { action: move, to_zone_id: baste } }
+  - { id: baste, label: Butter baste, zone_id: baste, kind: timed, duration_param: baste_s, on_complete: { action: remove } }
+
+prompts:
+  en-US:
+    zone.prep: prep area
+    zone.sear: griddle
+    zone.baste: finishing pan
+    steaks_seen: "I see {count} steaks ready."
+    steaks_seen.one: "I see one steak ready."
+    step_started.sear_side_1: "{steak} is on the griddle. Searing side one for {duration}."
+    step_started.sear_side_2: "Searing side two of {steak} for {duration}."
+    step_started.baste: "Basting {steak} for {duration}. Spoon the butter over it."
+    pre_alert.flip: "{steaks}: flip in {seconds} seconds."
+    pre_alert.move: "{steaks}: move to the {zone} in {seconds} seconds."
+    pre_alert.remove: "{steaks}: done in {seconds} seconds."
+    flip_now: "Flip {steaks} now."
+    flipped: "{steak} flipped. Side two, {duration}."
+    move_now: "Move {steaks} to the {zone} with butter and herbs."
+    done: "{steaks} done. Take it off and let it rest."
+    done.many: "{steaks} done. Take them off and let them rest."

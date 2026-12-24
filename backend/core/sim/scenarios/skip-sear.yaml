@@ -1,0 +1,11 @@
+name: skip-sear
+description: "The steak goes from side one straight to the baste pan."
+duration_s: 80
+objects:
+  - id: a
+    keyframes:
+      - { t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 4, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 5, bbox: [0.40, 0.30, 0.11, 0.09] }
+      - { t: 40, bbox: [0.40, 0.30, 0.11, 0.09] }
+      - { t: 41, bbox: [0.78, 0.40, 0.11, 0.09] }

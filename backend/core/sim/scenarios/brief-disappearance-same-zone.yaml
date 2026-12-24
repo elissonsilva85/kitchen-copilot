@@ -1,0 +1,11 @@
+name: brief-disappearance-same-zone
+description: "Smoke hides the steak for 3 s, 8 s and 15 s. The tracker returns with a new ID each time."
+duration_s: 140
+objects:
+  - id: a
+    keyframes:
+      - { t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 4, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 5, bbox: [0.40, 0.30, 0.11, 0.09] }
+    dropouts: [{ t: 30, dur: 3 }, { t: 60, dur: 8 }, { t: 100, dur: 15 }]
+    id_switch_at: [33]

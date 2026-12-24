@@ -1,0 +1,13 @@
+name: back-to-prep
+description: "The steak is taken off the griddle for 30 s and put back: its timer pauses and resumes."
+duration_s: 120
+objects:
+  - id: a
+    keyframes:
+      - { t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 4, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 5, bbox: [0.40, 0.30, 0.11, 0.09] }
+      - { t: 45, bbox: [0.40, 0.30, 0.11, 0.09] }
+      - { t: 46, bbox: [0.10, 0.70, 0.11, 0.09] }
+      - { t: 76, bbox: [0.10, 0.70, 0.11, 0.09] }
+      - { t: 77, bbox: [0.40, 0.30, 0.11, 0.09] }
