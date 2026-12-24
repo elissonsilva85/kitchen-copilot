@@ -46,3 +46,8 @@ Thumbs.db
 .env.*
 !.env.example
 .claude/settings.local.json
+
+# --- Local helper scripts ---
+/run.sh
+/preview.sh
+/demo.sh
