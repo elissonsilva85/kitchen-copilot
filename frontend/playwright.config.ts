@@ -1,17 +1,32 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// E2E runs against the Vite dev server. Phase 2 adds mock-mode specs (?mock=<scenario>).
+// Mock-mode specs run against `pnpm dev:mock`; mock-server.spec.ts runs its own fake backend with a
+// second, non-mock Vite pointed at it.
 // First run: `pnpm exec playwright install chromium`.
+const PORT = Number(process.env.KC_E2E_PORT ?? 5183);
+export const SERVER_UI_PORT = PORT + 1;
+export const MOCK_SERVER_PORT = PORT + 2;
+
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:5173', trace: 'on-first-retry' },
+  snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
+  use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  webServer: {
-    command: 'pnpm dev',
-    url: 'http://localhost:5173',
-    reuseExistingServer: true,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: `pnpm dev:mock --port ${PORT} --bypass-lock`,
+      url: `http://localhost:${PORT}`,
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      command: `pnpm dev --port ${SERVER_UI_PORT} --bypass-lock`,
+      url: `http://localhost:${SERVER_UI_PORT}`,
+      env: { KC_BACKEND_URL: `http://127.0.0.1:${MOCK_SERVER_PORT}` },
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+  ],
 });
