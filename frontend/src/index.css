@@ -28,3 +28,103 @@ body {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
+
+/* Light theme: same tokens, ≥ 7:1 text contrast. */
+:root[data-theme='light'] {
+  --color-bg: #ffffff;
+  --color-surface: #f1f4f8;
+  --color-border: #8b97a8;
+  --color-text: #0b0d10;
+  --color-muted: #39424e;
+  --color-ok: #14532d;
+  --color-warn: #7c3d00;
+  --color-danger: #991b1b;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    min-width: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-border);
+    border-radius: 0.75rem;
+    padding: 0.25rem 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .btn[aria-pressed='true'],
+  .btn[aria-selected='true'] {
+    border-color: var(--color-text);
+  }
+  .btn-primary {
+    background: #166534;
+    border-color: #22c55e;
+    color: #ffffff;
+  }
+  .btn-danger {
+    background: #991b1b;
+    color: #ffffff;
+  }
+  .btn-giant {
+    min-height: 4.5rem;
+    width: 100%;
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-weight: 600;
+  }
+  .field input,
+  .field select {
+    min-height: 3rem;
+    border: 2px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: var(--color-bg);
+    padding: 0 0.75rem;
+  }
+  .banner {
+    border-radius: 1rem;
+    padding: 0.75rem;
+    text-align: center;
+    font-size: clamp(3rem, 3.2vw, 4.5rem);
+    line-height: 1.05;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .banner-now {
+    background: #b91c1c;
+    color: #ffffff;
+    animation: banner-pulse 0.9s ease-in-out infinite alternate;
+  }
+  .banner-soon {
+    background: #f59e0b;
+    color: #000000;
+  }
+  .banner-info {
+    border: 2px solid var(--color-border);
+    background: var(--color-surface);
+  }
+}
+
+@keyframes banner-pulse {
+  to {
+    background: #92400e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-now {
+    animation: none;
+  }
+}
