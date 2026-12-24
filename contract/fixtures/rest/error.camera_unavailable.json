@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "camera_unavailable",
+    "message": "Could not open device 0.",
+    "details": {}
+  }
+}

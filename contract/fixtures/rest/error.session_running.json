@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "session_running",
+    "message": "Stop the session before editing zones.",
+    "details": {}
+  }
+}

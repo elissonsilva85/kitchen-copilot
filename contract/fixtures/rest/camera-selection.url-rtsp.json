@@ -1,0 +1,6 @@
+{
+  "mode": "url",
+  "url": "rtsp://192.168.0.12:8554/live",
+  "rotation": 0,
+  "mirror": false
+}

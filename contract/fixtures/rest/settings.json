@@ -1,0 +1,64 @@
+{
+  "recipe_id": "pan-seared-steak",
+  "recipe_params": {
+    "pan-seared-steak": {
+      "sear_per_side_s": 150,
+      "baste_s": 60
+    }
+  },
+  "audio": {
+    "locale": "en-US",
+    "pre_alert_s": 15,
+    "reminder_interval_s": 20,
+    "reminder_max": 3,
+    "announce_detections": true
+  },
+  "detection": {
+    "target_prompts": [
+      "steak",
+      "raw steak",
+      "seared steak"
+    ],
+    "occluder_prompts": [
+      "hand",
+      "tongs",
+      "spatula"
+    ],
+    "distractor_prompts": [
+      "frying pan",
+      "plate"
+    ],
+    "conf_new": 0.3,
+    "conf_keep": 0.05,
+    "min_area": 0.002,
+    "max_area": 0.2,
+    "inference_fps": 4,
+    "imgsz": 640
+  },
+  "tracking": {
+    "tracker_buffer_s": 5,
+    "min_hits": 3,
+    "enter_confirm_ms": 1000,
+    "exit_confirm_ms": 3000,
+    "occlusion_grace_ms": 3000,
+    "lost_timeout_ms": 20000,
+    "removed_timeout_ms": 120000,
+    "reid_max_dist": 0.12,
+    "flip_window_ms": 15000,
+    "allow_early_flip": false
+  },
+  "camera": {
+    "mode": "browser",
+    "device_index": null,
+    "camera_key": null,
+    "url": null,
+    "path": null,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "rotation": 0,
+    "mirror": false,
+    "loop": true,
+    "realtime": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "camera_key": "browser-1a2b3c4d",
+  "zones": [
+    {
+      "id": "prep",
+      "label": "Prep / Raw",
+      "color": "#60A5FA",
+      "shape": null
+    },
+    {
+      "id": "sear",
+      "label": "Sear / Griddle",
+      "color": "#F97316",
+      "shape": null
+    },
+    {
+      "id": "baste",
+      "label": "Baste / Pan",
+      "color": "#FACC15",
+      "shape": null
+    }
+  ],
+  "reference_frame_id": null,
+  "updated_at": null
+}

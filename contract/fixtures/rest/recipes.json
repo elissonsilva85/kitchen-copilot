@@ -1,0 +1,19 @@
+{
+  "recipes": [
+    {
+      "id": "pan-seared-steak",
+      "version": 1,
+      "name": "Pan-seared steak",
+      "description": "Sear both sides on a griddle, then butter-baste in a finishing pan.",
+      "zone_ids": [
+        "prep",
+        "sear",
+        "baste"
+      ],
+      "step_count": 4,
+      "locales": [
+        "en-US"
+      ]
+    }
+  ]
+}

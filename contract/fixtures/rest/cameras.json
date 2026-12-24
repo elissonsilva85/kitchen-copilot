@@ -1,0 +1,12 @@
+{
+  "cameras": [
+    {
+      "camera_key": "c920-3f2a",
+      "index": 0,
+      "name": "HD Pro Webcam C920",
+      "path": "/dev/video0",
+      "backend": "V4L2"
+    }
+  ],
+  "hint": null
+}

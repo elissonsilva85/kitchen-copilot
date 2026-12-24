@@ -1,0 +1,184 @@
+{
+  "v": 1,
+  "type": "state",
+  "seq": 1900,
+  "ts": 1766595900000,
+  "payload": {
+    "session": {
+      "id": "01JH0Z3K6R5Q4N8V2W7X9Y1ABC",
+      "status": "running",
+      "recipe_id": "pan-seared-steak",
+      "recipe_name": "Pan-seared steak",
+      "started_at": 1766595800000,
+      "paused_at": null
+    },
+    "frame": {
+      "frame_id": 5531,
+      "captured_at": 1766595900010,
+      "width": 1280,
+      "height": 720
+    },
+    "zones": [
+      {
+        "id": "prep",
+        "label": "Prep / Raw",
+        "color": "#60A5FA",
+        "cooking": false,
+        "steak_count": 0
+      },
+      {
+        "id": "sear",
+        "label": "Sear / Griddle",
+        "color": "#F97316",
+        "cooking": true,
+        "steak_count": 2
+      },
+      {
+        "id": "baste",
+        "label": "Baste / Pan",
+        "color": "#FACC15",
+        "cooking": true,
+        "steak_count": 0
+      }
+    ],
+    "steaks": [
+      {
+        "id": "steak-1",
+        "number": 1,
+        "label": "Steak #1",
+        "track_id": 17,
+        "bbox": {
+          "x": 0.41,
+          "y": 0.22,
+          "w": 0.12,
+          "h": 0.09
+        },
+        "confidence": 0.71,
+        "presence": "visible",
+        "last_seen_at": 1766595900010,
+        "zone_id": "sear",
+        "phase": "action_due",
+        "step": {
+          "id": "sear_side_1",
+          "label": "Sear side 1",
+          "index": 1,
+          "count": 4,
+          "side": 1
+        },
+        "timer": {
+          "step_id": "sear_side_1",
+          "duration_ms": 150000,
+          "elapsed_ms": 154000,
+          "remaining_ms": 0,
+          "overdue_ms": 4000,
+          "running": true,
+          "as_of": 1766595900100
+        },
+        "pending_action": {
+          "kind": "flip",
+          "label": "Flip now",
+          "to_zone_id": null,
+          "due_since": 1766595896000
+        },
+        "attention": null,
+        "history": []
+      },
+      {
+        "id": "steak-2",
+        "number": 2,
+        "label": "Steak #2",
+        "track_id": 21,
+        "bbox": {
+          "x": 0.52,
+          "y": 0.4,
+          "w": 0.11,
+          "h": 0.09
+        },
+        "confidence": 0.64,
+        "presence": "visible",
+        "last_seen_at": 1766595900010,
+        "zone_id": "sear",
+        "phase": "cooking",
+        "step": {
+          "id": "sear_side_1",
+          "label": "Sear side 1",
+          "index": 1,
+          "count": 4,
+          "side": 1
+        },
+        "timer": {
+          "step_id": "sear_side_1",
+          "duration_ms": 150000,
+          "elapsed_ms": 61000,
+          "remaining_ms": 89000,
+          "overdue_ms": 0,
+          "running": true,
+          "as_of": 1766595900100
+        },
+        "pending_action": null,
+        "attention": null,
+        "history": []
+      }
+    ],
+    "occluders": [],
+    "next_action": {
+      "steak_ids": [
+        "steak-1"
+      ],
+      "kind": "flip",
+      "text": "Flip Steak #1 now",
+      "urgency": "now",
+      "due_at": 1766595896000
+    },
+    "checklist": [
+      {
+        "id": "global:zones",
+        "steak_id": null,
+        "step_id": null,
+        "label": "Calibrate zones",
+        "status": "done",
+        "timer": null,
+        "completed_at": 1766595000000
+      },
+      {
+        "id": "steak-1:sear_side_1",
+        "steak_id": "steak-1",
+        "step_id": "sear_side_1",
+        "label": "Steak #1 · Sear side 1",
+        "status": "due",
+        "timer": {
+          "step_id": "sear_side_1",
+          "duration_ms": 150000,
+          "elapsed_ms": 154000,
+          "remaining_ms": 0,
+          "overdue_ms": 4000,
+          "running": true,
+          "as_of": 1766595900100
+        },
+        "completed_at": null
+      },
+      {
+        "id": "steak-2:sear_side_1",
+        "steak_id": "steak-2",
+        "step_id": "sear_side_1",
+        "label": "Steak #2 · Sear side 1",
+        "status": "active",
+        "timer": {
+          "step_id": "sear_side_1",
+          "duration_ms": 150000,
+          "elapsed_ms": 61000,
+          "remaining_ms": 89000,
+          "overdue_ms": 0,
+          "running": true,
+          "as_of": 1766595900100
+        },
+        "completed_at": null
+      }
+    ],
+    "scene": {
+      "degraded": false,
+      "reasons": [],
+      "camera_moved": false
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "type": "error",
+  "seq": 1905,
+  "ts": 1766595900000,
+  "payload": {
+    "code": "camera_unavailable",
+    "message": "Could not open http://192.168.0.12:4747/video",
+    "recoverable": true
+  }
+}

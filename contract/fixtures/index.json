@@ -1,0 +1,218 @@
+{
+  "messages": [
+    {
+      "file": "messages/hello.json",
+      "model": "ServerMessage",
+      "type": "hello"
+    },
+    {
+      "file": "messages/state.idle.json",
+      "model": "ServerMessage",
+      "type": "state"
+    },
+    {
+      "file": "messages/state.cooking.json",
+      "model": "ServerMessage",
+      "type": "state"
+    },
+    {
+      "file": "messages/state.flip-due.json",
+      "model": "ServerMessage",
+      "type": "state"
+    },
+    {
+      "file": "messages/audio.flip-now.json",
+      "model": "ServerMessage",
+      "type": "audio"
+    },
+    {
+      "file": "messages/audio.flip-now.pt-BR.json",
+      "model": "ServerMessage",
+      "type": "audio"
+    },
+    {
+      "file": "messages/event.track-rebound.json",
+      "model": "ServerMessage",
+      "type": "event"
+    },
+    {
+      "file": "messages/status.json",
+      "model": "ServerMessage",
+      "type": "status"
+    },
+    {
+      "file": "messages/error.json",
+      "model": "ServerMessage",
+      "type": "error"
+    },
+    {
+      "file": "messages/pong.json",
+      "model": "ServerMessage",
+      "type": "pong"
+    }
+  ],
+  "rest": [
+    {
+      "file": "rest/health.json",
+      "model": "Health"
+    },
+    {
+      "file": "rest/session-start.json",
+      "model": "StartSessionRequest"
+    },
+    {
+      "file": "rest/recipes.json",
+      "model": "RecipeList"
+    },
+    {
+      "file": "rest/recipe.pan-seared-steak.json",
+      "model": "Recipe"
+    },
+    {
+      "file": "rest/zones.json",
+      "model": "ZoneConfig"
+    },
+    {
+      "file": "rest/zones.uncalibrated.json",
+      "model": "ZoneConfig"
+    },
+    {
+      "file": "rest/settings.json",
+      "model": "Settings"
+    },
+    {
+      "file": "rest/settings.patch.json",
+      "model": "SettingsPatch"
+    },
+    {
+      "file": "rest/cameras.json",
+      "model": "CameraList"
+    },
+    {
+      "file": "rest/cameras.wsl2.json",
+      "model": "CameraList"
+    },
+    {
+      "file": "rest/camera-state.json",
+      "model": "CameraState"
+    },
+    {
+      "file": "rest/camera-selection.browser.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "rest/camera-selection.device-index.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "rest/camera-selection.device-key.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "rest/camera-selection.url-http.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "rest/camera-selection.url-rtsp.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "rest/camera-selection.file.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "rest/camera-selection.test.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "rest/steak-action.mark_flipped.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "rest/steak-action.mark_moved.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "rest/steak-action.adjust_time.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "rest/steak-action.skip_step.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "rest/steak-action.restart_step.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "rest/steak-action.undo.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "rest/steak-action.dismiss.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "rest/steak-action.swap_with.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "rest/audio-test.json",
+      "model": "AudioTestRequest"
+    },
+    {
+      "file": "rest/error.session_running.json",
+      "model": "ApiError"
+    },
+    {
+      "file": "rest/error.validation_error.json",
+      "model": "ApiError"
+    },
+    {
+      "file": "rest/error.camera_unavailable.json",
+      "model": "ApiError"
+    }
+  ],
+  "invalid": [
+    {
+      "file": "invalid/bbox-out-of-frame.json",
+      "model": "BBox"
+    },
+    {
+      "file": "invalid/bbox-pixel-coords.json",
+      "model": "BBox"
+    },
+    {
+      "file": "invalid/polygon-self-intersecting.json",
+      "model": "PolygonShape"
+    },
+    {
+      "file": "invalid/polygon-too-few-points.json",
+      "model": "PolygonShape"
+    },
+    {
+      "file": "invalid/camera-selection.device-both.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "invalid/camera-selection.device-none.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "invalid/camera-selection.url-bad-scheme.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "invalid/camera-selection.file-bad-ext.json",
+      "model": "CameraSelectionRequest"
+    },
+    {
+      "file": "invalid/steak-action.unknown.json",
+      "model": "SteakActionRequest"
+    },
+    {
+      "file": "invalid/settings.unknown-key.json",
+      "model": "Settings"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "selection": {
+    "mode": "url",
+    "device_index": null,
+    "camera_key": null,
+    "url": "http://192.168.0.12:4747/video",
+    "path": null,
+    "width": 1280,
+    "height": 720,
+    "fps": 30,
+    "rotation": 0,
+    "mirror": false,
+    "loop": true,
+    "realtime": true
+  },
+  "zone_key": "url-5e1c",
+  "status": {
+    "state": "connecting",
+    "mode": "url",
+    "source_label": "http://192.168.0.12:4747/video",
+    "camera_key": null,
+    "width": null,
+    "height": null,
+    "fps": null,
+    "error": null
+  }
+}

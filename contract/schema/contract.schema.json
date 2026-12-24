@@ -1,0 +1,2994 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/kitchen-copilot/kitchen-copilot/contract/v1",
+  "title": "ContractIndex",
+  "description": "kitchen-copilot wire contract, protocol 1.0. GENERATED from backend/shared/schemas.py — do not edit.",
+  "type": "object",
+  "properties": {
+    "ApiError": {
+      "$ref": "#/definitions/ApiError"
+    },
+    "AudioEvent": {
+      "$ref": "#/definitions/AudioEvent"
+    },
+    "AudioTestRequest": {
+      "$ref": "#/definitions/AudioTestRequest"
+    },
+    "CameraList": {
+      "$ref": "#/definitions/CameraList"
+    },
+    "CameraSelectionRequest": {
+      "$ref": "#/definitions/CameraSelectionRequest"
+    },
+    "CameraState": {
+      "$ref": "#/definitions/CameraState"
+    },
+    "ClientPing": {
+      "$ref": "#/definitions/ClientPing"
+    },
+    "DomainEvent": {
+      "$ref": "#/definitions/DomainEvent"
+    },
+    "ErrorPayload": {
+      "$ref": "#/definitions/ErrorPayload"
+    },
+    "Health": {
+      "$ref": "#/definitions/Health"
+    },
+    "Hello": {
+      "$ref": "#/definitions/Hello"
+    },
+    "Pong": {
+      "$ref": "#/definitions/Pong"
+    },
+    "Recipe": {
+      "$ref": "#/definitions/Recipe"
+    },
+    "RecipeList": {
+      "$ref": "#/definitions/RecipeList"
+    },
+    "ServerMessage": {
+      "$ref": "#/definitions/ServerMessage"
+    },
+    "SessionState": {
+      "$ref": "#/definitions/SessionState"
+    },
+    "Settings": {
+      "$ref": "#/definitions/Settings"
+    },
+    "StartSessionRequest": {
+      "$ref": "#/definitions/StartSessionRequest"
+    },
+    "SteakActionRequest": {
+      "$ref": "#/definitions/SteakActionRequest"
+    },
+    "SystemStatus": {
+      "$ref": "#/definitions/SystemStatus"
+    },
+    "ZoneConfig": {
+      "$ref": "#/definitions/ZoneConfig"
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "AdjustTimeAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "adjust_time",
+          "type": "string"
+        },
+        "delta_ms": {
+          "maximum": 600000,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "action",
+        "delta_ms"
+      ],
+      "title": "AdjustTimeAction",
+      "type": "object"
+    },
+    "ApiError": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "$ref": "#/definitions/ApiErrorBody"
+        }
+      },
+      "required": [
+        "error"
+      ],
+      "title": "ApiError",
+      "type": "object"
+    },
+    "ApiErrorBody": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "additionalProperties": true,
+          "type": "object"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "details"
+      ],
+      "title": "ApiErrorBody",
+      "type": "object"
+    },
+    "Attention": {
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "enum": [
+            "action_overdue",
+            "lost",
+            "unexpected_zone",
+            "skipped_step",
+            "low_confidence",
+            "too_many_steaks"
+          ],
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "message"
+      ],
+      "title": "Attention",
+      "type": "object"
+    },
+    "AudioEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        },
+        "key": {
+          "type": "string"
+        },
+        "params": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        "text": {
+          "type": "string"
+        },
+        "locale": {
+          "description": "BCP-47 tag, e.g. en-US, pt-BR",
+          "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+          "type": "string"
+        },
+        "priority": {
+          "enum": [
+            "info",
+            "normal",
+            "urgent"
+          ],
+          "type": "string"
+        },
+        "chime": {
+          "type": "boolean"
+        },
+        "steak_ids": {
+          "items": {
+            "pattern": "^steak-[1-9][0-9]*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dedupe_key": {
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "expires_at": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "key",
+        "params",
+        "text",
+        "locale",
+        "priority",
+        "chime",
+        "steak_ids",
+        "dedupe_key",
+        "created_at",
+        "expires_at"
+      ],
+      "title": "AudioEvent",
+      "type": "object"
+    },
+    "AudioMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ts": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "const": "audio",
+          "default": "audio",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/AudioEvent"
+        }
+      },
+      "required": [
+        "v",
+        "seq",
+        "ts",
+        "type",
+        "payload"
+      ],
+      "title": "AudioMessage",
+      "type": "object"
+    },
+    "AudioSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "locale": {
+          "default": "en-US",
+          "description": "BCP-47 tag, e.g. en-US, pt-BR",
+          "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+          "type": "string"
+        },
+        "pre_alert_s": {
+          "default": 15,
+          "maximum": 120,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reminder_interval_s": {
+          "default": 20,
+          "maximum": 300,
+          "minimum": 5,
+          "type": "integer"
+        },
+        "reminder_max": {
+          "default": 3,
+          "maximum": 10,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "announce_detections": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "locale",
+        "pre_alert_s",
+        "reminder_interval_s",
+        "reminder_max",
+        "announce_detections"
+      ],
+      "title": "AudioSettings",
+      "type": "object"
+    },
+    "AudioTestRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "locale": {
+          "anyOf": [
+            {
+              "description": "BCP-47 tag, e.g. en-US, pt-BR",
+              "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "AudioTestRequest",
+      "type": "object"
+    },
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Axis-aligned box, normalized: top-left corner + size.",
+      "properties": {
+        "x": {
+          "description": "Normalized coordinate in [0, 1]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "y": {
+          "description": "Normalized coordinate in [0, 1]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "w": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "type": "number"
+        },
+        "h": {
+          "exclusiveMinimum": 0.0,
+          "maximum": 1.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "BrowserSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "rotation": {
+          "default": 0,
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        },
+        "mirror": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mode": {
+          "const": "browser",
+          "type": "string"
+        },
+        "width": {
+          "default": 960,
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height": {
+          "default": 540,
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "BrowserSelection",
+      "type": "object"
+    },
+    "CameraInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "camera_key": {
+          "type": "string"
+        },
+        "index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "backend": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "camera_key",
+        "index",
+        "name",
+        "path",
+        "backend"
+      ],
+      "title": "CameraInfo",
+      "type": "object"
+    },
+    "CameraList": {
+      "additionalProperties": false,
+      "properties": {
+        "cameras": {
+          "items": {
+            "$ref": "#/definitions/CameraInfo"
+          },
+          "type": "array"
+        },
+        "hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "cameras",
+        "hint"
+      ],
+      "title": "CameraList",
+      "type": "object"
+    },
+    "CameraSelection": {
+      "additionalProperties": false,
+      "description": "Fully-resolved camera selection (responses, ``Settings.camera``).",
+      "properties": {
+        "mode": {
+          "default": "browser",
+          "enum": [
+            "browser",
+            "device",
+            "url",
+            "file",
+            "test"
+          ],
+          "type": "string"
+        },
+        "device_index": {
+          "anyOf": [
+            {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "camera_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "url": {
+          "anyOf": [
+            {
+              "maxLength": 2048,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "width": {
+          "default": 1280,
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height": {
+          "default": 720,
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "fps": {
+          "default": 30,
+          "exclusiveMinimum": 0,
+          "maximum": 120,
+          "type": "integer"
+        },
+        "rotation": {
+          "default": 0,
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        },
+        "mirror": {
+          "default": false,
+          "type": "boolean"
+        },
+        "loop": {
+          "default": true,
+          "type": "boolean"
+        },
+        "realtime": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "device_index",
+        "camera_key",
+        "url",
+        "path",
+        "width",
+        "height",
+        "fps",
+        "rotation",
+        "mirror",
+        "loop",
+        "realtime"
+      ],
+      "title": "CameraSelection",
+      "type": "object"
+    },
+    "CameraSelectionRequest": {
+      "description": "Body of ``PUT /api/camera`` (discriminated by ``mode``).",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/BrowserSelection"
+        },
+        {
+          "$ref": "#/definitions/DeviceSelection"
+        },
+        {
+          "$ref": "#/definitions/UrlSelection"
+        },
+        {
+          "$ref": "#/definitions/FileSelection"
+        },
+        {
+          "$ref": "#/definitions/TestSelection"
+        }
+      ],
+      "title": "CameraSelectionRequest"
+    },
+    "CameraState": {
+      "additionalProperties": false,
+      "properties": {
+        "selection": {
+          "$ref": "#/definitions/CameraSelection"
+        },
+        "zone_key": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/definitions/CameraStatus"
+        }
+      },
+      "required": [
+        "selection",
+        "zone_key",
+        "status"
+      ],
+      "title": "CameraState",
+      "type": "object"
+    },
+    "CameraStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "idle",
+            "connecting",
+            "live",
+            "no_signal",
+            "error"
+          ],
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "browser",
+            "device",
+            "url",
+            "file",
+            "test"
+          ],
+          "type": "string"
+        },
+        "source_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Never contains credentials (rtsp://***@host)"
+        },
+        "camera_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fps": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "mode",
+        "source_label",
+        "camera_key",
+        "width",
+        "height",
+        "fps",
+        "error"
+      ],
+      "title": "CameraStatus",
+      "type": "object"
+    },
+    "Capabilities": {
+      "additionalProperties": false,
+      "properties": {
+        "camera_modes": {
+          "items": {
+            "enum": [
+              "browser",
+              "device",
+              "url",
+              "file",
+              "test"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "vision": {
+          "enum": [
+            "real",
+            "sim",
+            "none"
+          ],
+          "type": "string"
+        },
+        "detector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tts_engines": {
+          "items": {
+            "enum": [
+              "browser",
+              "server"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "camera_modes",
+        "vision",
+        "detector",
+        "tts_engines"
+      ],
+      "title": "Capabilities",
+      "type": "object"
+    },
+    "ChecklistItem": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "steak_id": {
+          "anyOf": [
+            {
+              "pattern": "^steak-[1-9][0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "step_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "done",
+            "active",
+            "due",
+            "upcoming",
+            "skipped"
+          ],
+          "type": "string"
+        },
+        "timer": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Timer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "description": "Server wall-clock epoch milliseconds",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "steak_id",
+        "step_id",
+        "label",
+        "status",
+        "timer",
+        "completed_at"
+      ],
+      "title": "ChecklistItem",
+      "type": "object"
+    },
+    "ClientPing": {
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "type": {
+          "const": "ping",
+          "default": "ping",
+          "type": "string"
+        },
+        "ts": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "v",
+        "type",
+        "ts"
+      ],
+      "title": "ClientPing",
+      "type": "object"
+    },
+    "DetectionSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "target_prompts": {
+          "default": [
+            "steak",
+            "raw steak",
+            "seared steak"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "occluder_prompts": {
+          "default": [
+            "hand",
+            "tongs",
+            "spatula"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "distractor_prompts": {
+          "default": [
+            "frying pan",
+            "plate"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "conf_new": {
+          "default": 0.3,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "conf_keep": {
+          "default": 0.05,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "min_area": {
+          "default": 0.002,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "max_area": {
+          "default": 0.2,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "inference_fps": {
+          "default": 4,
+          "exclusiveMinimum": 0,
+          "maximum": 30,
+          "type": "number"
+        },
+        "imgsz": {
+          "default": 640,
+          "enum": [
+            320,
+            416,
+            480,
+            640,
+            800
+          ],
+          "type": "integer"
+        }
+      },
+      "required": [
+        "target_prompts",
+        "occluder_prompts",
+        "distractor_prompts",
+        "conf_new",
+        "conf_keep",
+        "min_area",
+        "max_area",
+        "inference_fps",
+        "imgsz"
+      ],
+      "title": "DetectionSettings",
+      "type": "object"
+    },
+    "DeviceSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "rotation": {
+          "default": 0,
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        },
+        "mirror": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mode": {
+          "const": "device",
+          "type": "string"
+        },
+        "device_index": {
+          "anyOf": [
+            {
+              "maximum": 63,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "camera_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "width": {
+          "default": 1280,
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height": {
+          "default": 720,
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "fps": {
+          "default": 30,
+          "exclusiveMinimum": 0,
+          "maximum": 120,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "DeviceSelection",
+      "type": "object"
+    },
+    "DismissAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "dismiss",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "DismissAction",
+      "type": "object"
+    },
+    "DomainEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        },
+        "at": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "steak_created",
+            "zone_entered",
+            "zone_left",
+            "presence_changed",
+            "step_started",
+            "step_completed",
+            "action_due",
+            "flip_detected",
+            "steak_lost",
+            "steak_found",
+            "steak_removed",
+            "steak_dismissed",
+            "track_rebound",
+            "labels_swapped",
+            "undo",
+            "session_status",
+            "scene_degraded",
+            "scene_ok"
+          ],
+          "type": "string"
+        },
+        "steak_id": {
+          "anyOf": [
+            {
+              "pattern": "^steak-[1-9][0-9]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "data": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "type": "object"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "at",
+        "kind",
+        "steak_id",
+        "data",
+        "text"
+      ],
+      "title": "DomainEvent",
+      "type": "object"
+    },
+    "ErrorMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ts": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "const": "error",
+          "default": "error",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/ErrorPayload"
+        }
+      },
+      "required": [
+        "v",
+        "seq",
+        "ts",
+        "type",
+        "payload"
+      ],
+      "title": "ErrorMessage",
+      "type": "object"
+    },
+    "ErrorPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "recoverable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "recoverable"
+      ],
+      "title": "ErrorPayload",
+      "type": "object"
+    },
+    "EventMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ts": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "const": "event",
+          "default": "event",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/DomainEvent"
+        }
+      },
+      "required": [
+        "v",
+        "seq",
+        "ts",
+        "type",
+        "payload"
+      ],
+      "title": "EventMessage",
+      "type": "object"
+    },
+    "FileSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "rotation": {
+          "default": 0,
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        },
+        "mirror": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mode": {
+          "const": "file",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 1024,
+          "minLength": 1,
+          "type": "string"
+        },
+        "loop": {
+          "default": true,
+          "type": "boolean"
+        },
+        "realtime": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "path"
+      ],
+      "title": "FileSelection",
+      "type": "object"
+    },
+    "FrameInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "frame_id": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "captured_at": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "width": {
+          "description": "Informational only; geometry is normalized",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        "height": {
+          "description": "Informational only; geometry is normalized",
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "frame_id",
+        "captured_at",
+        "width",
+        "height"
+      ],
+      "title": "FrameInfo",
+      "type": "object"
+    },
+    "Health": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "ok",
+            "degraded"
+          ],
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "protocol_version": {
+          "type": "string"
+        },
+        "vision": {
+          "enum": [
+            "real",
+            "sim",
+            "none"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "version",
+        "protocol_version",
+        "vision"
+      ],
+      "title": "Health",
+      "type": "object"
+    },
+    "Hello": {
+      "additionalProperties": false,
+      "properties": {
+        "protocol_version": {
+          "type": "string"
+        },
+        "server_version": {
+          "type": "string"
+        },
+        "session_id": {
+          "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        },
+        "capabilities": {
+          "$ref": "#/definitions/Capabilities"
+        },
+        "locale": {
+          "description": "BCP-47 tag, e.g. en-US, pt-BR",
+          "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "protocol_version",
+        "server_version",
+        "session_id",
+        "capabilities",
+        "locale"
+      ],
+      "title": "Hello",
+      "type": "object"
+    },
+    "HelloMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ts": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "const": "hello",
+          "default": "hello",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/Hello"
+        }
+      },
+      "required": [
+        "v",
+        "seq",
+        "ts",
+        "type",
+        "payload"
+      ],
+      "title": "HelloMessage",
+      "type": "object"
+    },
+    "InferenceStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "latency_ms_p50": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "latency_ms_p95": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "imgsz": {
+          "type": "integer"
+        },
+        "device": {
+          "enum": [
+            "cpu",
+            "cuda",
+            "mps",
+            "openvino",
+            "onnx"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "fps",
+        "latency_ms_p50",
+        "latency_ms_p95",
+        "model",
+        "imgsz",
+        "device"
+      ],
+      "title": "InferenceStatus",
+      "type": "object"
+    },
+    "MarkFlippedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "mark_flipped",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "MarkFlippedAction",
+      "type": "object"
+    },
+    "MarkMovedAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "mark_moved",
+          "type": "string"
+        },
+        "to_zone_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "to_zone_id"
+      ],
+      "title": "MarkMovedAction",
+      "type": "object"
+    },
+    "NextAction": {
+      "additionalProperties": false,
+      "properties": {
+        "steak_ids": {
+          "items": {
+            "pattern": "^steak-[1-9][0-9]*$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "flip",
+            "move",
+            "remove",
+            "custom"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "urgency": {
+          "enum": [
+            "now",
+            "soon",
+            "info"
+          ],
+          "type": "string"
+        },
+        "due_at": {
+          "anyOf": [
+            {
+              "description": "Server wall-clock epoch milliseconds",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "steak_ids",
+        "kind",
+        "text",
+        "urgency",
+        "due_at"
+      ],
+      "title": "NextAction",
+      "type": "object"
+    },
+    "Occluder": {
+      "additionalProperties": false,
+      "properties": {
+        "bbox": {
+          "$ref": "#/definitions/BBox"
+        },
+        "kind": {
+          "enum": [
+            "hand",
+            "tongs",
+            "spatula",
+            "other"
+          ],
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "bbox",
+        "kind",
+        "score"
+      ],
+      "title": "Occluder",
+      "type": "object"
+    },
+    "PendingAction": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "flip",
+            "move",
+            "remove",
+            "custom"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "to_zone_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "due_since": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "label",
+        "to_zone_id",
+        "due_since"
+      ],
+      "title": "PendingAction",
+      "type": "object"
+    },
+    "PolygonShape": {
+      "additionalProperties": false,
+      "description": "Simple polygon (3..32 normalized points, either winding, no self-intersection).",
+      "properties": {
+        "type": {
+          "const": "polygon",
+          "default": "polygon",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "maxItems": 2,
+            "minItems": 2,
+            "items": [
+              {
+                "description": "Normalized coordinate in [0, 1]",
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "description": "Normalized coordinate in [0, 1]",
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              }
+            ],
+            "additionalItems": false,
+            "type": "array"
+          },
+          "maxItems": 32,
+          "minItems": 3,
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "points"
+      ],
+      "title": "PolygonShape",
+      "type": "object"
+    },
+    "Pong": {
+      "additionalProperties": false,
+      "properties": {
+        "client_ts": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "client_ts"
+      ],
+      "title": "Pong",
+      "type": "object"
+    },
+    "PongMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ts": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "const": "pong",
+          "default": "pong",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/Pong"
+        }
+      },
+      "required": [
+        "v",
+        "seq",
+        "ts",
+        "type",
+        "payload"
+      ],
+      "title": "PongMessage",
+      "type": "object"
+    },
+    "Recipe": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "object": {
+          "$ref": "#/definitions/RecipeObject"
+        },
+        "zones": {
+          "items": {
+            "$ref": "#/definitions/RecipeZone"
+          },
+          "type": "array"
+        },
+        "params": {
+          "items": {
+            "$ref": "#/definitions/RecipeParam"
+          },
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/definitions/RecipeStep"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "locales": {
+          "items": {
+            "description": "BCP-47 tag, e.g. en-US, pt-BR",
+            "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "name",
+        "description",
+        "object",
+        "zones",
+        "params",
+        "steps",
+        "locales"
+      ],
+      "title": "Recipe",
+      "type": "object"
+    },
+    "RecipeList": {
+      "additionalProperties": false,
+      "properties": {
+        "recipes": {
+          "items": {
+            "$ref": "#/definitions/RecipeSummary"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "recipes"
+      ],
+      "title": "RecipeList",
+      "type": "object"
+    },
+    "RecipeObject": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "title": "RecipeObject",
+      "type": "object"
+    },
+    "RecipeParam": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "unit": {
+          "const": "s",
+          "type": "string"
+        },
+        "default": {
+          "type": "integer"
+        },
+        "min": {
+          "type": "integer"
+        },
+        "max": {
+          "type": "integer"
+        },
+        "step": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "presets": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "unit",
+        "default",
+        "min",
+        "max",
+        "step",
+        "presets"
+      ],
+      "title": "RecipeParam",
+      "type": "object"
+    },
+    "RecipeStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "zone_id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "hold",
+            "timed"
+          ],
+          "type": "string"
+        },
+        "duration_param": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "side": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "on_complete": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/StepCompletion"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "zone_id",
+        "kind",
+        "duration_param",
+        "side",
+        "on_complete"
+      ],
+      "title": "RecipeStep",
+      "type": "object"
+    },
+    "RecipeSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "zone_ids": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "step_count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "locales": {
+          "items": {
+            "description": "BCP-47 tag, e.g. en-US, pt-BR",
+            "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$",
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "name",
+        "description",
+        "zone_ids",
+        "step_count",
+        "locales"
+      ],
+      "title": "RecipeSummary",
+      "type": "object"
+    },
+    "RecipeZone": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "color": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "cooking": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "color",
+        "cooking"
+      ],
+      "title": "RecipeZone",
+      "type": "object"
+    },
+    "RestartStepAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "restart_step",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "RestartStepAction",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "degraded": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "items": {
+            "enum": [
+              "blur",
+              "dark",
+              "overexposed",
+              "global_motion",
+              "no_signal"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "camera_moved": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "degraded",
+        "reasons",
+        "camera_moved"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "ServerMessage": {
+      "description": "Any server → client message on ``/ws``.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/HelloMessage"
+        },
+        {
+          "$ref": "#/definitions/StateMessage"
+        },
+        {
+          "$ref": "#/definitions/AudioMessage"
+        },
+        {
+          "$ref": "#/definitions/EventMessage"
+        },
+        {
+          "$ref": "#/definitions/StatusMessage"
+        },
+        {
+          "$ref": "#/definitions/ErrorMessage"
+        },
+        {
+          "$ref": "#/definitions/PongMessage"
+        }
+      ],
+      "title": "ServerMessage"
+    },
+    "ServerStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "uptime_s": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "cpu_percent": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "uptime_s",
+        "cpu_percent"
+      ],
+      "title": "ServerStatus",
+      "type": "object"
+    },
+    "SessionInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "idle",
+            "running",
+            "paused",
+            "finished"
+          ],
+          "type": "string"
+        },
+        "recipe_id": {
+          "type": "string"
+        },
+        "recipe_name": {
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "description": "Server wall-clock epoch milliseconds",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "paused_at": {
+          "anyOf": [
+            {
+              "description": "Server wall-clock epoch milliseconds",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "recipe_id",
+        "recipe_name",
+        "started_at",
+        "paused_at"
+      ],
+      "title": "SessionInfo",
+      "type": "object"
+    },
+    "SessionState": {
+      "additionalProperties": false,
+      "properties": {
+        "session": {
+          "$ref": "#/definitions/SessionInfo"
+        },
+        "frame": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/FrameInfo"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "zones": {
+          "items": {
+            "$ref": "#/definitions/ZoneLive"
+          },
+          "type": "array"
+        },
+        "steaks": {
+          "items": {
+            "$ref": "#/definitions/Steak"
+          },
+          "type": "array"
+        },
+        "occluders": {
+          "items": {
+            "$ref": "#/definitions/Occluder"
+          },
+          "type": "array"
+        },
+        "next_action": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/NextAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "checklist": {
+          "items": {
+            "$ref": "#/definitions/ChecklistItem"
+          },
+          "type": "array"
+        },
+        "scene": {
+          "$ref": "#/definitions/Scene"
+        }
+      },
+      "required": [
+        "session",
+        "frame",
+        "zones",
+        "steaks",
+        "occluders",
+        "next_action",
+        "checklist",
+        "scene"
+      ],
+      "title": "SessionState",
+      "type": "object"
+    },
+    "Settings": {
+      "additionalProperties": false,
+      "properties": {
+        "recipe_id": {
+          "default": "pan-seared-steak",
+          "type": "string"
+        },
+        "recipe_params": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "default": {
+            "pan-seared-steak": {
+              "baste_s": 60,
+              "sear_per_side_s": 150
+            }
+          },
+          "type": "object"
+        },
+        "audio": {
+          "$ref": "#/definitions/AudioSettings"
+        },
+        "detection": {
+          "$ref": "#/definitions/DetectionSettings"
+        },
+        "tracking": {
+          "$ref": "#/definitions/TrackingSettings"
+        },
+        "camera": {
+          "$ref": "#/definitions/CameraSelection"
+        }
+      },
+      "required": [
+        "recipe_id",
+        "recipe_params",
+        "audio",
+        "detection",
+        "tracking",
+        "camera"
+      ],
+      "title": "Settings",
+      "type": "object"
+    },
+    "SkipStepAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "skip_step",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "SkipStepAction",
+      "type": "object"
+    },
+    "StartSessionRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "recipe_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "StartSessionRequest",
+      "type": "object"
+    },
+    "StateMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ts": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "const": "state",
+          "default": "state",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/SessionState"
+        }
+      },
+      "required": [
+        "v",
+        "seq",
+        "ts",
+        "type",
+        "payload"
+      ],
+      "title": "StateMessage",
+      "type": "object"
+    },
+    "StatusMessage": {
+      "additionalProperties": false,
+      "properties": {
+        "v": {
+          "const": 1,
+          "default": 1,
+          "type": "integer"
+        },
+        "seq": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ts": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type": {
+          "const": "status",
+          "default": "status",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/definitions/SystemStatus"
+        }
+      },
+      "required": [
+        "v",
+        "seq",
+        "ts",
+        "type",
+        "payload"
+      ],
+      "title": "StatusMessage",
+      "type": "object"
+    },
+    "Steak": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^steak-[1-9][0-9]*$",
+          "type": "string"
+        },
+        "number": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "label": {
+          "type": "string"
+        },
+        "track_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "bbox": {
+          "$ref": "#/definitions/BBox"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "presence": {
+          "enum": [
+            "visible",
+            "occluded",
+            "lost"
+          ],
+          "type": "string"
+        },
+        "last_seen_at": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "zone_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phase": {
+          "enum": [
+            "waiting",
+            "cooking",
+            "action_due",
+            "paused",
+            "done",
+            "removed"
+          ],
+          "type": "string"
+        },
+        "step": {
+          "$ref": "#/definitions/StepRef"
+        },
+        "timer": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Timer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pending_action": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PendingAction"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attention": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Attention"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "items": {
+            "$ref": "#/definitions/StepRecord"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "number",
+        "label",
+        "track_id",
+        "bbox",
+        "confidence",
+        "presence",
+        "last_seen_at",
+        "zone_id",
+        "phase",
+        "step",
+        "timer",
+        "pending_action",
+        "attention",
+        "history"
+      ],
+      "title": "Steak",
+      "type": "object"
+    },
+    "SteakActionRequest": {
+      "description": "Body of ``POST /api/session/steaks/{steak_id}/actions``.",
+      "oneOf": [
+        {
+          "$ref": "#/definitions/MarkFlippedAction"
+        },
+        {
+          "$ref": "#/definitions/MarkMovedAction"
+        },
+        {
+          "$ref": "#/definitions/AdjustTimeAction"
+        },
+        {
+          "$ref": "#/definitions/SkipStepAction"
+        },
+        {
+          "$ref": "#/definitions/RestartStepAction"
+        },
+        {
+          "$ref": "#/definitions/UndoAction"
+        },
+        {
+          "$ref": "#/definitions/DismissAction"
+        },
+        {
+          "$ref": "#/definitions/SwapWithAction"
+        }
+      ],
+      "title": "SteakActionRequest"
+    },
+    "StepCompletion": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "enum": [
+            "flip",
+            "move",
+            "remove",
+            "custom"
+          ],
+          "type": "string"
+        },
+        "to_zone_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "action",
+        "to_zone_id"
+      ],
+      "title": "StepCompletion",
+      "type": "object"
+    },
+    "StepRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "step_id": {
+          "type": "string"
+        },
+        "started_at": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ended_at": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ended_by": {
+          "enum": [
+            "auto_flip",
+            "manual_flip",
+            "auto_move",
+            "manual_move",
+            "manual",
+            "skipped",
+            "undo",
+            "removed"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "step_id",
+        "started_at",
+        "ended_at",
+        "duration_ms",
+        "ended_by"
+      ],
+      "title": "StepRecord",
+      "type": "object"
+    },
+    "StepRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "index": {
+          "description": "0-based index into the recipe's steps",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "count": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "index",
+        "count",
+        "side"
+      ],
+      "title": "StepRef",
+      "type": "object"
+    },
+    "StreamStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "clients": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fps",
+        "clients"
+      ],
+      "title": "StreamStatus",
+      "type": "object"
+    },
+    "SwapWithAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "swap_with",
+          "type": "string"
+        },
+        "other_steak_id": {
+          "pattern": "^steak-[1-9][0-9]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "other_steak_id"
+      ],
+      "title": "SwapWithAction",
+      "type": "object"
+    },
+    "SystemStatus": {
+      "additionalProperties": false,
+      "properties": {
+        "camera": {
+          "$ref": "#/definitions/CameraStatus"
+        },
+        "inference": {
+          "$ref": "#/definitions/InferenceStatus"
+        },
+        "stream": {
+          "$ref": "#/definitions/StreamStatus"
+        },
+        "server": {
+          "$ref": "#/definitions/ServerStatus"
+        }
+      },
+      "required": [
+        "camera",
+        "inference",
+        "stream",
+        "server"
+      ],
+      "title": "SystemStatus",
+      "type": "object"
+    },
+    "TestSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "rotation": {
+          "default": 0,
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        },
+        "mirror": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mode": {
+          "const": "test",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "title": "TestSelection",
+      "type": "object"
+    },
+    "Timer": {
+      "additionalProperties": false,
+      "description": "Server-authoritative timer. Display: elapsed = elapsed_ms + (running ? server_now - as_of : 0).",
+      "properties": {
+        "step_id": {
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "elapsed_ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "remaining_ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "overdue_ms": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "running": {
+          "type": "boolean"
+        },
+        "as_of": {
+          "description": "Server wall-clock epoch milliseconds",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "step_id",
+        "duration_ms",
+        "elapsed_ms",
+        "remaining_ms",
+        "overdue_ms",
+        "running",
+        "as_of"
+      ],
+      "title": "Timer",
+      "type": "object"
+    },
+    "TrackingSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "tracker_buffer_s": {
+          "default": 5,
+          "exclusiveMinimum": 0,
+          "maximum": 60,
+          "type": "number"
+        },
+        "min_hits": {
+          "default": 3,
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "enter_confirm_ms": {
+          "default": 1000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "exit_confirm_ms": {
+          "default": 3000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "occlusion_grace_ms": {
+          "default": 3000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "lost_timeout_ms": {
+          "default": 20000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "removed_timeout_ms": {
+          "default": 120000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reid_max_dist": {
+          "default": 0.12,
+          "description": "Normalized coordinate in [0, 1]",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "flip_window_ms": {
+          "default": 15000,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "allow_early_flip": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tracker_buffer_s",
+        "min_hits",
+        "enter_confirm_ms",
+        "exit_confirm_ms",
+        "occlusion_grace_ms",
+        "lost_timeout_ms",
+        "removed_timeout_ms",
+        "reid_max_dist",
+        "flip_window_ms",
+        "allow_early_flip"
+      ],
+      "title": "TrackingSettings",
+      "type": "object"
+    },
+    "UndoAction": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "undo",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "title": "UndoAction",
+      "type": "object"
+    },
+    "UrlSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "rotation": {
+          "default": 0,
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "type": "integer"
+        },
+        "mirror": {
+          "default": false,
+          "type": "boolean"
+        },
+        "mode": {
+          "const": "url",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 2048,
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "url"
+      ],
+      "title": "UrlSelection",
+      "type": "object"
+    },
+    "Zone": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "color": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "shape": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/PolygonShape"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "color",
+        "shape"
+      ],
+      "title": "Zone",
+      "type": "object"
+    },
+    "ZoneConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "camera_key": {
+          "type": "string"
+        },
+        "zones": {
+          "items": {
+            "$ref": "#/definitions/Zone"
+          },
+          "type": "array"
+        },
+        "reference_frame_id": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "description": "Server wall-clock epoch milliseconds",
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "camera_key",
+        "zones",
+        "reference_frame_id",
+        "updated_at"
+      ],
+      "title": "ZoneConfig",
+      "type": "object"
+    },
+    "ZoneLive": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_-]{0,31}$",
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "color": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "type": "string"
+        },
+        "cooking": {
+          "type": "boolean"
+        },
+        "steak_count": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "color",
+        "cooking",
+        "steak_count"
+      ],
+      "title": "ZoneLive",
+      "type": "object"
+    }
+  }
+}

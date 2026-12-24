@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "type": "event",
+  "seq": 1903,
+  "ts": 1766595900000,
+  "payload": {
+    "id": "01JH0Z5A7B8C9D0E1F2G3H4J5K",
+    "at": 1766595900000,
+    "kind": "track_rebound",
+    "steak_id": "steak-1",
+    "data": {
+      "old_track_id": 17,
+      "new_track_id": 23,
+      "reason": "reid_same_zone",
+      "gap_ms": 6200
+    },
+    "text": "Steak #1 re-identified after 6.2 s"
+  }
+}

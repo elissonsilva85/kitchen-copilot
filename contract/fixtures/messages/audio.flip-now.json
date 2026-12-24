@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "type": "audio",
+  "seq": 1901,
+  "ts": 1766595900000,
+  "payload": {
+    "id": "01JH0Z4M2C3D4E5F6G7H8J9KMN",
+    "key": "flip_now",
+    "params": {
+      "steaks": "Steak #1 and #2"
+    },
+    "text": "Flip Steak #1 and #2 now.",
+    "locale": "en-US",
+    "priority": "urgent",
+    "chime": true,
+    "steak_ids": [
+      "steak-1",
+      "steak-2"
+    ],
+    "dedupe_key": "flip_now:steak-1,steak-2:sear_side_1",
+    "created_at": 1766595900000,
+    "expires_at": 1766595915000
+  }
+}

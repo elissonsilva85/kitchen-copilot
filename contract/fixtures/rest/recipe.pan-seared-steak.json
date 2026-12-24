@@ -1,0 +1,109 @@
+{
+  "id": "pan-seared-steak",
+  "version": 1,
+  "name": "Pan-seared steak",
+  "description": "Sear both sides on a griddle, then butter-baste in a finishing pan.",
+  "object": {
+    "label": "Steak"
+  },
+  "zones": [
+    {
+      "id": "prep",
+      "label": "Prep / Raw",
+      "color": "#60A5FA",
+      "cooking": false
+    },
+    {
+      "id": "sear",
+      "label": "Sear / Griddle",
+      "color": "#F97316",
+      "cooking": true
+    },
+    {
+      "id": "baste",
+      "label": "Baste / Pan",
+      "color": "#FACC15",
+      "cooking": true
+    }
+  ],
+  "params": [
+    {
+      "id": "sear_per_side_s",
+      "label": "Sear time per side",
+      "unit": "s",
+      "default": 150,
+      "min": 30,
+      "max": 600,
+      "step": 15,
+      "presets": [
+        120,
+        150,
+        180
+      ]
+    },
+    {
+      "id": "baste_s",
+      "label": "Baste time",
+      "unit": "s",
+      "default": 60,
+      "min": 15,
+      "max": 300,
+      "step": 15,
+      "presets": [
+        45,
+        60,
+        90
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "wait",
+      "label": "Waiting",
+      "zone_id": "prep",
+      "kind": "hold",
+      "duration_param": null,
+      "side": null,
+      "on_complete": null
+    },
+    {
+      "id": "sear_side_1",
+      "label": "Sear side 1",
+      "zone_id": "sear",
+      "kind": "timed",
+      "duration_param": "sear_per_side_s",
+      "side": 1,
+      "on_complete": {
+        "action": "flip",
+        "to_zone_id": null
+      }
+    },
+    {
+      "id": "sear_side_2",
+      "label": "Sear side 2",
+      "zone_id": "sear",
+      "kind": "timed",
+      "duration_param": "sear_per_side_s",
+      "side": 2,
+      "on_complete": {
+        "action": "move",
+        "to_zone_id": "baste"
+      }
+    },
+    {
+      "id": "baste",
+      "label": "Butter baste",
+      "zone_id": "baste",
+      "kind": "timed",
+      "duration_param": "baste_s",
+      "side": null,
+      "on_complete": {
+        "action": "remove",
+        "to_zone_id": null
+      }
+    }
+  ],
+  "locales": [
+    "en-US"
+  ]
+}

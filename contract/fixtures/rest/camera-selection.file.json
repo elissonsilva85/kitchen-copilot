@@ -1,0 +1,8 @@
+{
+  "mode": "file",
+  "path": "data/recordings/rehearsal.mp4",
+  "loop": true,
+  "realtime": true,
+  "rotation": 0,
+  "mirror": false
+}

@@ -1,0 +1,27 @@
+# Machine-readable ownership map for the parallel agent phases (docs/ARCHITECTURE.md → Ownership).
+# Every repository path belongs to exactly one owner. Agents' write sets are pairwise disjoint.
+# Checked by: uv run python scripts/check_boundaries.py --agent <name>
+
+base = "phase-1-contract"   # git tag/commit the agent branches start from
+
+[agents.vision]
+owned = ["backend/vision/**"]
+
+[agents.core-api]
+owned = ["backend/core/**", "backend/api/**", "recipes/**"]
+
+[agents.frontend]
+owned = ["frontend/**"]
+exclude = ["frontend/src/contract/**"]
+
+# Integrator-only. Changed through a contract change request (CCR).
+[frozen]
+paths = [
+    "backend/__init__.py",
+    "backend/shared/**",
+    "contract/**",
+    "docs/CONTRACT.md",
+    "frontend/src/contract/**",
+    "pyproject.toml",
+    "uv.lock",
+]

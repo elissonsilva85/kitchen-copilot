@@ -1,0 +1,26 @@
+{
+  "v": 1,
+  "type": "hello",
+  "seq": 0,
+  "ts": 1766595900000,
+  "payload": {
+    "protocol_version": "1.0",
+    "server_version": "0.1.0",
+    "session_id": "01JH0Z3K6R5Q4N8V2W7X9Y1ABC",
+    "capabilities": {
+      "camera_modes": [
+        "browser",
+        "device",
+        "url",
+        "file",
+        "test"
+      ],
+      "vision": "real",
+      "detector": "yolov8s-worldv2",
+      "tts_engines": [
+        "browser"
+      ]
+    },
+    "locale": "en-US"
+  }
+}

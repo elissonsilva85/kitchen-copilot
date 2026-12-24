@@ -1,0 +1,59 @@
+{
+  "v": 1,
+  "type": "state",
+  "seq": 1,
+  "ts": 1766595900000,
+  "payload": {
+    "session": {
+      "id": "01JH0Z3K6R5Q4N8V2W7X9Y1ABC",
+      "status": "idle",
+      "recipe_id": "pan-seared-steak",
+      "recipe_name": "Pan-seared steak",
+      "started_at": null,
+      "paused_at": null
+    },
+    "frame": null,
+    "zones": [
+      {
+        "id": "prep",
+        "label": "Prep / Raw",
+        "color": "#60A5FA",
+        "cooking": false,
+        "steak_count": 0
+      },
+      {
+        "id": "sear",
+        "label": "Sear / Griddle",
+        "color": "#F97316",
+        "cooking": true,
+        "steak_count": 0
+      },
+      {
+        "id": "baste",
+        "label": "Baste / Pan",
+        "color": "#FACC15",
+        "cooking": true,
+        "steak_count": 0
+      }
+    ],
+    "steaks": [],
+    "occluders": [],
+    "next_action": null,
+    "checklist": [
+      {
+        "id": "global:zones",
+        "steak_id": null,
+        "step_id": null,
+        "label": "Calibrate zones",
+        "status": "active",
+        "timer": null,
+        "completed_at": null
+      }
+    ],
+    "scene": {
+      "degraded": false,
+      "reasons": [],
+      "camera_moved": false
+    }
+  }
+}

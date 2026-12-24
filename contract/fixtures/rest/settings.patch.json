@@ -1,0 +1,10 @@
+{
+  "recipe_params": {
+    "pan-seared-steak": {
+      "sear_per_side_s": 180
+    }
+  },
+  "audio": {
+    "locale": "pt-BR"
+  }
+}

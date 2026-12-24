@@ -1,0 +1,18 @@
+{
+  "error": {
+    "code": "validation_error",
+    "message": "Request body is invalid.",
+    "details": {
+      "errors": [
+        {
+          "loc": [
+            "body",
+            "url"
+          ],
+          "msg": "url scheme must be one of http://, https://, rtsp://, rtsps://",
+          "type": "value_error"
+        }
+      ]
+    }
+  }
+}

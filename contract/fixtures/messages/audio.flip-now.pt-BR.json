@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "type": "audio",
+  "seq": 1902,
+  "ts": 1766595900000,
+  "payload": {
+    "id": "01JH0Z4M2C3D4E5F6G7H8J9KMP",
+    "key": "flip_now",
+    "params": {
+      "steaks": "Bife #1 e #2"
+    },
+    "text": "Vire o Bife #1 e o #2 agora.",
+    "locale": "pt-BR",
+    "priority": "urgent",
+    "chime": true,
+    "steak_ids": [
+      "steak-1",
+      "steak-2"
+    ],
+    "dedupe_key": "flip_now:steak-1,steak-2:sear_side_1",
+    "created_at": 1766595900000,
+    "expires_at": 1766595915000
+  }
+}

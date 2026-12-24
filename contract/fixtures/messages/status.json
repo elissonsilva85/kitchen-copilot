@@ -1,0 +1,34 @@
+{
+  "v": 1,
+  "type": "status",
+  "seq": 1904,
+  "ts": 1766595900000,
+  "payload": {
+    "camera": {
+      "state": "live",
+      "mode": "url",
+      "source_label": "http://192.168.0.12:4747/video",
+      "camera_key": null,
+      "width": 1280,
+      "height": 720,
+      "fps": 29.8,
+      "error": null
+    },
+    "inference": {
+      "fps": 4.1,
+      "latency_ms_p50": 180,
+      "latency_ms_p95": 240,
+      "model": "yolov8s-worldv2",
+      "imgsz": 640,
+      "device": "cpu"
+    },
+    "stream": {
+      "fps": 29.5,
+      "clients": 1
+    },
+    "server": {
+      "uptime_s": 913,
+      "cpu_percent": 54.2
+    }
+  }
+}

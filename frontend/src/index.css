@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+/* Design tokens (high contrast, readable at 2–3 m). Phase 2 extends these. */
+@theme {
+  --color-bg: #0b0d10;
+  --color-surface: #151a21;
+  --color-border: #2a323d;
+  --color-text: #f5f7fa;
+  --color-muted: #a7b0bc;
+  --color-zone-prep: #60a5fa;
+  --color-zone-sear: #f97316;
+  --color-zone-baste: #facc15;
+  --color-ok: #22c55e;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
