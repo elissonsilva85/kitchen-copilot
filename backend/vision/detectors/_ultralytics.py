@@ -24,7 +24,10 @@ from backend.vision.paths import models_dir
 log = logging.getLogger(__name__)
 
 INSTALL_HINT = "Install the vision extra: uv sync --extra vision"
-CLIP_INSTALL = "uv pip install git+https://github.com/ultralytics/CLIP.git"
+#: Not a declared dependency (CCR 001). Pinned to the commit the vision lane tested.
+CLIP_INSTALL = (
+    "uv pip install git+https://github.com/ultralytics/CLIP.git@25968bb5a14158f9f76beef10621946a54195a18"
+)
 
 _RELEASE = "https://github.com/ultralytics/assets/releases/download/v8.4.0"
 #: Checkpoints are Python pickles (loading one can run code), so the default downloads are pinned.

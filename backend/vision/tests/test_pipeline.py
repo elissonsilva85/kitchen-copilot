@@ -293,12 +293,13 @@ async def test_a_failing_detector_is_reported_and_recovers() -> None:
         return []
 
     async with running(scripted_factory(detect), inference_fps=30) as (pipeline, frames):
-        await eventually(lambda: pipeline.status().camera.error)
+        await eventually(lambda: pipeline.status().inference.error)
         status = pipeline.status()
-        assert "bad tensor" in (status.camera.error or "") and status.camera.state == "live"
+        assert "bad tensor" in (status.inference.error or "")
+        assert status.camera.state == "live" and status.camera.error is None  # the camera is fine
         failing[0] = False
         await eventually(lambda: frames, within=5)
-        assert pipeline.status().camera.error is None
+        assert pipeline.status().inference.error is None
 
 
 async def test_configure_applies_thresholds_and_prompts_live() -> None:
@@ -321,12 +322,12 @@ async def test_blank_prompts_keep_the_last_good_detector() -> None:
     async with running(factory, inference_fps=20) as (pipeline, frames):
         await eventually(lambda: frames and frames[-1].targets)
         pipeline.configure(config(inference_fps=20, target_prompts=[" "]))
-        assert "target prompt" in (pipeline.status().camera.error or "")
+        assert "target prompt" in (pipeline.status().inference.error or "")
         count = len(frames)
         await eventually(lambda: len(frames) > count + 2)
         assert frames[-1].targets and len(built) == 1
         pipeline.configure(config(inference_fps=20))
-        assert pipeline.status().camera.error is None
+        assert pipeline.status().inference.error is None
 
 
 def test_default_settings_are_what_the_contract_says() -> None:

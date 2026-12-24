@@ -10,7 +10,7 @@ const line = (
   extra: Partial<AudioEvent> = {},
 ): AudioEvent => ({
   id: `id-${++n}`,
-  key: 'test',
+  key: 'flip_now',
   params: {},
   text,
   locale: 'en-US',
@@ -76,6 +76,14 @@ it('dedupes by id and, within 10 s, by dedupe_key', async () => {
   t.advance(10_001);
   t.queue.push(line('a'));
   expect(t.captions).toEqual(['a', 'a']);
+});
+
+it('speaks every voice test, even twice in a row', async () => {
+  const t = setup();
+  t.queue.push(line('This is a voice test.', 'normal', { key: 'test', dedupe_key: 'test' }));
+  await t.engine.finish();
+  t.queue.push(line('Este é um teste de voz.', 'normal', { key: 'test', dedupe_key: 'test' }));
+  expect(t.captions).toEqual(['This is a voice test.', 'Este é um teste de voz.']);
 });
 
 it('drops expired lines instead of speaking a backlog', async () => {

@@ -3,6 +3,7 @@
 > Status: **FROZEN — protocol v1.0 (Phase 1, 2026-12-24).** This file (`docs/CONTRACT.md`) is the canonical contract.
 > Change it only through a contract change request (CCR, see `docs/ARCHITECTURE.md` → "Parallel work").
 > Approved defaults reflected here: `camera.mode = "browser"` (primary), timers run through occlusion (§5), no auto early flip (`allow_early_flip = false`), global `POST /api/session/undo`, `audio.locale = "en-US"` default with `pt-BR` as the second locale.
+> Additive changes since the freeze (protocol stays 1.0): `InferenceStatus.error` (vision CCR 002); `pt-BR` prompts; `skip_step` semantics on the last step written down.
 > Source of truth in code: `backend/shared/schemas.py` (wire models) and `backend/shared/types.py` + `protocols.py` (internal Python interfaces). They match **§7 Type reference**.
 > Generated artifacts: `contract/schema/contract.schema.json`, `frontend/src/contract/types.gen.ts`.
 
@@ -129,7 +130,7 @@ Rules:
 }
 ```
 `priority`: `info < normal < urgent`. Urgent preempts current speech, normal queues, info is dropped if the queue is busy. Clients drop `expires_at < server_now` and dedupe by `id`. `text` is already rendered in `locale`.
-**Locales:** `en-US` (default, always complete) and `pt-BR` (added in Phase 6; additive, non-breaking). `locale` is a BCP-47 tag. When the requested locale lacks a key, the server falls back to `en-US` for that event and sets `locale: "en-US"` on it, so the client picks a matching voice. The steak name inside `text` is localized too ("Steak #1" / "Bife #1"). The `Steak.label` UI field stays English in v1. pt-BR example: `{ "key": "flip_now", "text": "Vire o Bife #1 e o #2 agora.", "locale": "pt-BR", ... }`.
+**Locales:** `en-US` (default, always complete) and `pt-BR` (added in Phase 3; additive, non-breaking). `locale` is a BCP-47 tag. When the requested locale lacks a key, the server falls back to `en-US` for that event and sets `locale: "en-US"` on it, so the client picks a matching voice. The steak name inside `text` is localized too ("Steak #1" / "Bife #1"). The `Steak.label` UI field stays English in v1. pt-BR example: `{ "key": "flip_now", "text": "Vire o Bife #1 e o #2 agora.", "locale": "pt-BR", ... }`.
 Keys (v1): `session_started`, `zones_missing`, `steaks_seen`, `step_started`, `pre_alert`, `flip_now`, `flipped`, `move_now`, `moved`, `done`, `reminder`, `lost`, `found`, `unexpected_zone`, `camera_lost`, `camera_restored`, `scene_degraded`, `test`.
 
 ### 1.7 `event` — `DomainEvent`
@@ -142,12 +143,13 @@ Keys (v1): `session_started`, `zones_missing`, `steaks_seen`, `step_started`, `p
 ```json
 {
   "camera": { "state": "live", "mode": "url", "source_label": "http://192.168.0.12:4747/video", "camera_key": null, "width": 1280, "height": 720, "fps": 29.8, "error": null },
-  "inference": { "fps": 4.1, "latency_ms_p50": 180, "latency_ms_p95": 240, "model": "yolov8s-worldv2", "imgsz": 640, "device": "cpu" },
+  "inference": { "fps": 4.1, "latency_ms_p50": 180, "latency_ms_p95": 240, "model": "yolov8s-worldv2", "imgsz": 640, "device": "cpu", "error": null },
   "stream": { "fps": 29.5, "clients": 1 },
   "server": { "uptime_s": 913, "cpu_percent": 54.2 }
 }
 ```
 `source_label` never contains credentials (`rtsp://user:pass@host` → `rtsp://***@host`).
+`camera.error` is about the video source only. `inference.error` is about the detector (failed download, unusable prompts, repeated inference errors, vision not installed). `inference.model: null` with no error = the detector is still loading.
 
 ### 1.9 `error` — `ErrorPayload` / `pong`
 ```json
@@ -222,11 +224,11 @@ Endpoint-specific errors: 3 → 409 `session_running`; 4/5/6/8/9 → 409 `sessio
 { "action": "dismiss" }
 { "action": "swap_with", "other_steak_id": "steak-2" }
 ```
-Response: `SessionState`. Semantics: `dismiss` removes the steak and adds a session ignore-region at its bbox. `undo` reverts that steak's last transition (one level). `adjust_time` changes the current step's duration (−duration < delta ≤ +600000).
+Response: `SessionState`. Semantics: `skip_step` ends the current step and starts the next one. On the last step it finishes the steak (`phase: "done"`): when `pending_action.kind` is `remove` it confirms that the steak was taken off (`ended_by: "manual"`, checklist `done`), before that the step counts as `skipped`. `dismiss` removes the steak and adds a session ignore-region at its bbox. `undo` reverts that steak's last transition (one level). `adjust_time` changes the current step's duration (−duration < delta ≤ +600000).
 
 **10 `GET /api/recipes`**
 ```json
-{ "recipes": [ { "id": "pan-seared-steak", "version": 1, "name": "Pan-seared steak", "description": "Sear both sides on a griddle, then butter-baste in a finishing pan.", "zone_ids": ["prep", "sear", "baste"], "step_count": 4, "locales": ["en-US"] } ] }
+{ "recipes": [ { "id": "pan-seared-steak", "version": 1, "name": "Pan-seared steak", "description": "Sear both sides on a griddle, then butter-baste in a finishing pan.", "zone_ids": ["prep", "sear", "baste"], "step_count": 4, "locales": ["en-US", "pt-BR"] } ] }
 ```
 **11 `GET /api/recipes/pan-seared-steak`**
 ```json
@@ -249,7 +251,7 @@ Response: `SessionState`. Semantics: `dismiss` removes the steak and adds a sess
     { "id": "sear_side_2", "label": "Sear side 2",  "zone_id": "sear",  "kind": "timed", "duration_param": "sear_per_side_s", "side": 2,    "on_complete": { "action": "move",   "to_zone_id": "baste" } },
     { "id": "baste",       "label": "Butter baste", "zone_id": "baste", "kind": "timed", "duration_param": "baste_s",         "side": null, "on_complete": { "action": "remove", "to_zone_id": null } }
   ],
-  "locales": ["en-US"]
+  "locales": ["en-US", "pt-BR"]
 }
 ```
 **12/13 `ZoneConfig`** (GET response = PUT body = PUT response)
@@ -463,7 +465,7 @@ interface AudioEvent {
 interface DomainEvent { id: Ulid; at: EpochMs; kind: string; steak_id: SteakId | null; data: Record<string, string | number | boolean | null>; text: string }
 type CameraRunState = "idle" | "connecting" | "live" | "no_signal" | "error";
 interface CameraStatus { state: CameraRunState; mode: CameraMode; source_label: string | null; camera_key: string | null; width: number | null; height: number | null; fps: number | null; error: string | null }
-interface InferenceStatus { fps: number; latency_ms_p50: number; latency_ms_p95: number; model: string | null; imgsz: number; device: "cpu" | "cuda" | "mps" | "openvino" | "onnx" }
+interface InferenceStatus { fps: number; latency_ms_p50: number; latency_ms_p95: number; model: string | null; imgsz: number; device: "cpu" | "cuda" | "mps" | "openvino" | "onnx"; error: string | null }
 interface StreamStatus { fps: number; clients: number }
 interface SystemStatus { camera: CameraStatus; inference: InferenceStatus; stream: StreamStatus; server: { uptime_s: number; cpu_percent: number | null } }
 interface ErrorPayload { code: string; message: string; recoverable: boolean }

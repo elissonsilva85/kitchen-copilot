@@ -332,6 +332,7 @@ class InferenceStatus(ContractModel):
     model: str | None
     imgsz: int
     device: InferenceDevice
+    error: str | None  # detector problem (download, prompts, inference); camera problems are in CameraStatus
 
 
 class StreamStatus(ContractModel):

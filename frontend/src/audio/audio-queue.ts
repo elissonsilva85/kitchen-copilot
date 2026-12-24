@@ -25,7 +25,8 @@ export class AudioQueue {
     const now = this.deps.now();
     const lastKey = this.seenKeys.get(event.dedupe_key);
     if (this.seenIds.has(event.id)) return;
-    if (lastKey !== undefined && now - lastKey < DEDUPE_WINDOW_MS) return;
+    // A voice test is always a deliberate click, e.g. right after changing the language.
+    if (event.key !== 'test' && lastKey !== undefined && now - lastKey < DEDUPE_WINDOW_MS) return;
     this.seenIds.add(event.id);
     this.seenKeys.set(event.dedupe_key, now);
     if (event.expires_at < now) return;

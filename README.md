@@ -6,8 +6,9 @@ separately, and tells you out loud when to flip, when to move it, and what comes
 
 No cloud APIs, no accounts, no token costs. It runs on a normal computer, no GPU required.
 
-> **Status: early development (v0.1 in progress).** The interface contract and project skeleton
-> are in place. Detection, timers and the cooking UI are being built. Not usable for cooking yet.
+> **Status: early development (v0.1 in progress).** Camera, detection, timers, voice and the cooking UI
+> work together, and are tested with simulated cooks. It hasn't been proven at a real stove yet, and the
+> stock detector still misses many steaks: see [If steaks aren't detected](#if-steaks-arent-detected).
 
 ## The flagship workflow: pan-seared steaks
 
@@ -28,7 +29,7 @@ Several steaks can be at different stages at the same time. Each one keeps its o
   covering a steak while you flip it doesn't confuse the timers.
 - **Zones.** You draw three regions on the video (Prep, Sear, Baste). A steak moving between zones drives its recipe.
 - **Voice.** The browser's built-in speech (Web Speech API), plus a chime and on-screen captions.
-  English by default, with Brazilian Portuguese planned.
+  English by default, Brazilian Portuguese included (Settings → language).
 - **Recipes are data.** Steps, zones, timer presets and voice prompts live in YAML files under `recipes/`.
 
 Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and
@@ -39,21 +40,41 @@ Read [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the design and
 Requirements: Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node.js 20.19+ with [pnpm](https://pnpm.io/).
 
 ```bash
-uv sync                     # backend + dev tools (light: no OpenCV/torch)
 pnpm -C frontend install    # frontend
+uv sync --extra vision      # backend + CPU-only PyTorch, Ultralytics, OpenCV
 make dev                    # backend on :8000 + UI on http://localhost:5173
 ```
 
-At this stage the UI only shows "Connected — protocol v1.0". The backend is a fixture server that
-replays example messages from the contract.
+Port 8000 taken? `make dev KC_PORT=8010`. The first start downloads the detector (about 26 MB) to `models/`.
 
-Computer vision dependencies (CPU-only PyTorch, Ultralytics, OpenCV) are an optional extra:
+Then, in Chrome or Edge:
+
+1. Open **http://localhost:5173** and allow the camera. (Browsers only allow cameras on `localhost` or HTTPS.)
+2. Click **Zones** and draw Prep, Sear and Baste. They are saved per camera and browser address, so keep
+   using `localhost` rather than `127.0.0.1`.
+3. Click **Enable voice**, then **Start cooking**.
+
+No camera or steak at hand? Watch a simulated cook, ten times faster than real life:
 
 ```bash
-uv sync --extra vision
+make dev-sim SCENARIO=two-steaks SPEED=10
 ```
 
-Other useful commands: `make test`, `make lint`, `make contract-check`. See the `Makefile`.
+The simulator, the UI and the tests don't need the vision extra: plain `uv sync` (or `make install`) is
+lighter. It also *removes* the extra if it was installed; the app then starts with detection off and says so.
+
+Other useful commands: `make ci` (all checks), `make test-e2e` (browser tests). See `make help`.
+
+### If steaks aren't detected
+
+A steak starts being tracked at a confidence of 0.30. In a few test photos the stock YOLO-World model often
+scored lower than that. Better light and a closer, steeper view help. You can also lower the threshold
+(expect more false detections):
+
+```bash
+curl -X PATCH http://localhost:8000/api/settings -H 'Content-Type: application/json' \
+  -d '{"detection": {"conf_new": 0.15}}'
+```
 
 ### Windows + WSL2
 

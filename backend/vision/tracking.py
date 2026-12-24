@@ -1,8 +1,8 @@
 """ByteTrack association on a real-time base.
 
-The work order planned on ``supervision.ByteTrack``, but the locked ``supervision`` (0.34) no longer
-ships it, so this is a small implementation of the same algorithm (Zhang et al., 2022) on NumPy and
-SciPy, which are base dependencies. Differences, all chosen for 3–5 FPS on nearly static objects:
+``supervision`` no longer ships ``ByteTrack`` (checked with 0.34), so this is a small implementation of
+the same algorithm (Zhang et al., 2022) on NumPy and SciPy, which are base dependencies. Differences,
+all chosen for 3–5 FPS on nearly static objects:
 
 * **Seconds, not frames.** Motion and the lost-track buffer use capture timestamps, so a varying
   inference rate needs no re-tuning and never forces a tracker rebuild (which would drop every ID).

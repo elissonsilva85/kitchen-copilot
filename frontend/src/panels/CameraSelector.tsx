@@ -17,7 +17,7 @@ export function CameraSelector({ onApplied }: { onApplied: () => void }) {
   const cameraStatus = useStore((s) => s.status?.camera);
   const deviceId = useStore((s) => s.prefs.cameraDeviceId);
   const setPrefs = useStore((s) => s.setPrefs);
-  const [form, setForm] = useState<CameraForm>(() => formFrom(useStore.getState().settings?.camera));
+  const [form, setForm] = useState<CameraForm>(() => formFrom(useStore.getState().camera ?? undefined));
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [server, setServer] = useState<CameraList | null>(null);
   const [error, setError] = useState<string | null>(null);

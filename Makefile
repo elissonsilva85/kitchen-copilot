@@ -4,9 +4,11 @@ SHELL := /bin/bash
 # Backend port. Override if 8000 is taken: make dev KC_PORT=8010
 KC_PORT ?= 8000
 export KC_PORT
+SCENARIO ?= two-steaks
+SPEED ?= 1
 export KC_BACKEND_URL ?= http://127.0.0.1:$(KC_PORT)
 
-.PHONY: help install install-vision dev dev-backend dev-frontend test test-backend test-frontend lint lint-backend lint-frontend typecheck contract contract-check verify-map check-boundaries ci
+.PHONY: help install install-vision dev dev-sim dev-backend dev-frontend test test-backend test-frontend test-e2e lint lint-backend lint-frontend typecheck contract contract-check verify-map check-boundaries ci
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
@@ -23,6 +25,9 @@ dev: ## Run backend (:$KC_PORT, default 8000) and frontend (:5173) together
 	uv run kitchen-copilot serve --reload & \
 	pnpm -C frontend dev
 
+dev-sim: ## Like dev, with simulated steaks: make dev-sim SCENARIO=two-steaks SPEED=10
+	KC_VISION=sim KC_SCENARIO=$(SCENARIO) KC_SPEED=$(SPEED) $(MAKE) dev
+
 dev-backend: ## Run only the backend on :$KC_PORT
 	uv run kitchen-copilot serve --reload
 
@@ -36,6 +41,9 @@ test-backend: ## Python tests (no model/camera)
 
 test-frontend: ## Frontend unit tests
 	pnpm -C frontend test
+
+test-e2e: ## Browser tests, including the real backend (first: pnpm -C frontend exec playwright install chromium)
+	pnpm -C frontend e2e
 
 lint: lint-backend lint-frontend typecheck ## Lint + type-check everything
 

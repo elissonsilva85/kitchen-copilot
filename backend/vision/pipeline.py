@@ -218,6 +218,7 @@ class VisionPipelineImpl:
                 model=detector.name if detector is not None else None,
                 imgsz=detection.imgsz,
                 device=detector.device if detector is not None else "cpu",
+                error=self._loader.error or self._inference_error,
             ),
             stream=StreamStatus(fps=stream_fps, clients=clients),
         )
@@ -225,8 +226,6 @@ class VisionPipelineImpl:
     def _camera_status(self) -> CameraStatus:
         capture, spec = self._capture, self._spec
         state = capture.snapshot() if capture is not None else CaptureState("idle")
-        # The contract has no field for detector problems; a camera problem takes precedence.
-        error = state.error or self._loader.error or self._inference_error
         return CameraStatus(
             state=state.state,
             mode=spec.mode if spec is not None else "browser",
@@ -235,7 +234,7 @@ class VisionPipelineImpl:
             width=state.width,
             height=state.height,
             fps=state.fps,
-            error=error,
+            error=state.error,
         )
 
     # ------------------------------------------------------------------ inference thread

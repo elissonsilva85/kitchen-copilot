@@ -1449,6 +1449,16 @@
             "onnx"
           ],
           "type": "string"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -1457,7 +1467,8 @@
         "latency_ms_p95",
         "model",
         "imgsz",
-        "device"
+        "device",
+        "error"
       ],
       "title": "InferenceStatus",
       "type": "object"

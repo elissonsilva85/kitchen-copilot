@@ -714,6 +714,9 @@ class SessionEngine:
     def _skip_step(self, steak: SteakEntity, now: int) -> None:
         if not steak.active:
             raise ActionError("invalid_action", f"{steak.label} is already {steak.phase}.")
+        if self._pending_kind(steak) == "remove":  # "Taken off": the step is complete, not skipped
+            self._finish(steak, now, "manual")
+            return
         self._advance(steak, self.recipe.next_timed(steak.progress.step_index), now, "skipped")
         if steak.phase == "cooking" and (timer := steak.progress.timer):
             step = self._step(steak)

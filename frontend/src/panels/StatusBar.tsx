@@ -21,6 +21,7 @@ function useHidden(): boolean {
 export function StatusBar({ onSettings, onHelp }: { onSettings: () => void; onHelp: () => void }) {
   const connection = useStore((s) => s.connection);
   const status = useStore((s) => s.status);
+  const vision = useStore((s) => s.hello?.capabilities.vision);
   const scene = useStore((s) => s.session?.scene);
   const { muted, theme } = useStore((s) => s.prefs);
   const setPrefs = useStore((s) => s.setPrefs);
@@ -39,9 +40,17 @@ export function StatusBar({ onSettings, onHelp }: { onSettings: () => void; onHe
             Camera: {status.camera.state.replace('_', ' ')}
             {status.camera.error ? ` — ${status.camera.error}` : ''}
           </span>
-          <span className="text-muted">
-            Inference {status.inference.fps.toFixed(1)} FPS · {status.inference.latency_ms_p95} ms
-          </span>
+          {status.inference.error ? (
+            <span role="alert" className="text-danger">
+              Detection: {status.inference.error}
+            </span>
+          ) : (
+            <span className="text-muted" data-testid="inference">
+              {status.inference.model === null && vision === 'real'
+                ? 'Loading the detector…'
+                : `Inference ${status.inference.fps.toFixed(1)} FPS · ${status.inference.latency_ms_p95} ms`}
+            </span>
+          )}
         </>
       )}
       {scene?.degraded && (

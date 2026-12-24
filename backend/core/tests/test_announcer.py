@@ -10,6 +10,7 @@ import pytest
 from backend.core.announcer import LocaleData, load_locales
 from backend.core.recipes import RecipeDef
 from backend.core.tests.harness import (
+    BASTE,
     PREP,
     PREP_2,
     RECIPE,
@@ -24,8 +25,8 @@ from backend.core.tests.harness import (
 
 FIXTURES = Path(__file__).resolve().parents[3] / "contract" / "fixtures" / "messages"
 
-#: What Phase 6 will add as data. Proves that a locale needs no code.
-PT_BR = LocaleData.model_validate(
+#: Deliberately incomplete: shows the en-US fallback, and that a locale needs no code.
+PARTIAL = LocaleData.model_validate(
     {
         "format": {
             "pair": " e ",
@@ -39,7 +40,7 @@ PT_BR = LocaleData.model_validate(
         "messages": {"test": "Teste de voz.", "session_started": "Sessão iniciada."},
     }
 )
-PT_RECIPE = RecipeDef(
+PARTIAL_RECIPE = RecipeDef(
     RECIPE.recipe,
     {
         **RECIPE.prompts,
@@ -134,21 +135,36 @@ def test_every_contract_key_has_an_en_us_prompt() -> None:
     assert len(keys) == 18 and set(keys) <= set(load_locales()["en-US"].messages)
 
 
-def test_new_locale_is_pure_data() -> None:
-    locales = {**load_locales(), "pt-BR": PT_BR}
-    k = two_on_griddle(
-        1.5, settings=make_settings(audio={"locale": "pt-BR"}), recipe=PT_RECIPE, locales=locales
-    )
-    assert k.last("step_started").text == "Bife #2 na chapa: 2 minutos e 30 segundos."
+def test_every_locale_is_complete() -> None:
+    locales = load_locales()
+    assert set(locales) == {"en-US", "pt-BR"} == set(RECIPE.recipe.locales)
+    for data in locales.values():
+        assert data.messages.keys() == locales["en-US"].messages.keys()
+    # A recipe locale may add keys (articles, names), but must cover what the English one says.
+    assert RECIPE.prompts["en-US"].keys() <= RECIPE.prompts["pt-BR"].keys()
+
+
+def test_a_whole_cook_in_pt_br() -> None:
+    k = two_on_griddle(1.5, settings=make_settings(audio={"locale": "pt-BR"}))
+    first = k.last("step_started").text
+    assert first == "Bife #2 na chapa. Selando o primeiro lado por 2 minutos e 30 segundos."
     k.run(148, steak(SEAR, 1), steak(SEAR_2, 2))
     expected = json.loads((FIXTURES / "audio.flip-now.pt-BR.json").read_text())["payload"]
     flip = k.last("flip_now")
     assert (flip.text, flip.locale, flip.params) == (expected["text"], "pt-BR", expected["params"])
+    k.act("mark_flipped")
+    k.act("mark_moved", to_zone_id="baste")
+    k.act("skip_step", "steak-2")
+    k.run(160, steak(BASTE, 1), steak(SEAR_2, 2))
+    assert {a.locale for a in k.audio} == {"pt-BR"} and k.errors == []
+    assert k.last("moved").text == "Bife #1 foi para a frigideira."
+    assert k.last("done").text == "Bife #1 pronto. Tire do fogo e deixe descansar."
+    assert k.last("move_now").text == "Mova o Bife #2 para a frigideira com manteiga e ervas."
 
 
 def test_missing_prompt_falls_back_to_en_us_with_one_warning() -> None:
-    locales = {**load_locales(), "pt-BR": PT_BR}
-    k = Kitchen(make_settings(audio={"locale": "pt-BR"}), recipe=PT_RECIPE, locales=locales)
+    locales = {**load_locales(), "pt-BR": PARTIAL}
+    k = Kitchen(make_settings(audio={"locale": "pt-BR"}), recipe=PARTIAL_RECIPE, locales=locales)
     assert k.audio[0].text == "Sessão iniciada."
     k.run(4, steak(PREP))
     k.run(30, steak(SEAR))
@@ -160,9 +176,9 @@ def test_missing_prompt_falls_back_to_en_us_with_one_warning() -> None:
 
 
 def test_audio_test_uses_the_requested_locale() -> None:
-    k = Kitchen(locales={**load_locales(), "pt-BR": PT_BR})
+    k = Kitchen()
     for locale, text in (
-        ("pt-BR", "Teste de voz."),
+        ("pt-BR", "Este é um teste de voz."),
         (None, "This is a voice test."),
         ("fr-FR", "This is a voice test."),
     ):
@@ -180,7 +196,8 @@ def test_audio_test_uses_the_requested_locale() -> None:
     ],
 )
 def test_durations(ms: int, en: str, pt: str) -> None:
-    assert load_locales()["en-US"].format.duration(ms) == en and PT_BR.format.duration(ms) == pt
+    locales = load_locales()
+    assert locales["en-US"].format.duration(ms) == en and locales["pt-BR"].format.duration(ms) == pt
 
 
 def test_lists() -> None:

@@ -5,11 +5,14 @@ from __future__ import annotations
 import argparse
 import logging
 import os
+from pathlib import Path
 
 import uvicorn
 
 from backend.api.config import LOCAL_HOSTS
 from backend.core.sim.scenario import scenario_names
+
+PACKAGE_DIR = Path(__file__).resolve().parents[1]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -53,6 +56,8 @@ def main(argv: list[str] | None = None) -> None:
         host=host,
         port=args.port,
         reload=args.reload,
+        # Not the whole checkout: node_modules and .venv are huge.
+        reload_dirs=[str(PACKAGE_DIR)] if args.reload else None,
         timeout_graceful_shutdown=2,  # MJPEG streams never end by themselves
     )
 

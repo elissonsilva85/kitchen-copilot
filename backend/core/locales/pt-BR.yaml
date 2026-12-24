@@ -1,0 +1,40 @@
+# Generic voice messages and formatting rules. Recipe prompts take precedence.
+# {zone} has no article here because its gender is unknown; recipes can write "na chapa", "para a frigideira".
+format:
+  pair: " e "            # "#1 e #2"
+  separator: ", "        # "#1, #2 e #3"
+  last: " e "
+  article: "o "          # {the_steaks} → "o Bife #1 e o #2"
+  minute: { one: "{n} minuto", other: "{n} minutos" }
+  second: { one: "{n} segundo", other: "{n} segundos" }
+  duration_join: " e "
+
+messages:
+  session_started: "Sessão iniciada. Coloque a comida no fogo quando quiser."
+  zones_missing: "Configure as zonas primeiro."
+  steaks_seen: "Vejo {count} itens prontos."
+  steaks_seen.one: "Vejo um item pronto."
+  step_started: "{steak}: tempo iniciado, {duration}."
+  pre_alert: "{steaks}: próxima ação em {seconds} segundos."
+  pre_alert.flip: "{steaks}: virar em {seconds} segundos."
+  pre_alert.move: "{steaks}: mover em {seconds} segundos. Destino: {zone}."
+  pre_alert.remove: "{steaks}: pronto em {seconds} segundos."
+  flip_now: "Vire {the_steaks} agora."
+  flipped: "{steak} virado. Faltam {duration}."
+  move_now: "Mova {the_steaks} agora. Destino: {zone}."
+  moved: "{steak} mudou de lugar: {zone}."
+  done: "{steaks} pronto. Tire do fogo."
+  done.many: "{steaks} prontos. Tire do fogo."
+  reminder: "Lembrete: {steaks} precisa de atenção."
+  reminder.flip: "Lembrete: vire {the_steaks}."
+  reminder.move: "Lembrete: mova {the_steaks}. Destino: {zone}."
+  reminder.remove: "Lembrete: tire {the_steaks} do fogo."
+  lost: "Perdi {the_steaks} de vista. O tempo continua contando."
+  found: "Estou vendo {the_steaks} de novo."
+  unexpected_zone: "{steak} está em outro lugar: {zone}. Eu não esperava isso."
+  unexpected_zone.paused: "{steak} está fora do fogo. Tempo pausado."
+  unexpected_zone.skipped: "{steak} pulou algumas etapas. Local atual: {zone}."
+  camera_lost: "Perdi a câmera. Os tempos continuam contando."
+  camera_restored: "A câmera voltou."
+  scene_degraded: "Não estou enxergando bem. Os tempos continuam contando."
+  test: "Este é um teste de voz."

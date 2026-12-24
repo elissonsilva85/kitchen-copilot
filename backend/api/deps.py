@@ -42,7 +42,7 @@ from backend.shared.schemas import (
     Zone,
     ZoneConfig,
 )
-from backend.shared.types import SourceError, VisionConfig
+from backend.shared.types import CameraInfo, SourceError, VisionConfig
 
 log = logging.getLogger(__name__)
 
@@ -124,9 +124,10 @@ class AppContext:
                 from backend.vision import create_pipeline
 
                 return create_pipeline(config, self.clock)
-            except (ImportError, NotImplementedError) as exc:
+            except (ImportError, RuntimeError) as exc:  # RuntimeError: the vision extra isn't installed
                 log.error("Vision is unavailable, continuing without detections: %s", exc)
                 self.vision_kind, self.vision_ok = "none", False
+                return NullVisionPipeline(config, f"Vision is off. {exc}")
         return NullVisionPipeline(config)
 
     async def start(self) -> None:
@@ -189,8 +190,9 @@ class AppContext:
         return build_state(self.engine)
 
     def health(self) -> Health:
+        ok = self.vision_ok and self.pipeline.status().inference.error is None
         return Health(
-            status="ok" if self.vision_ok else "degraded",
+            status="ok" if ok else "degraded",
             version=__version__,
             protocol_version=PROTOCOL_VERSION,
             vision=self.vision_kind,
@@ -215,7 +217,7 @@ class AppContext:
         return SystemStatus(
             camera=self._camera_status(vision.camera),
             inference=vision.inference,
-            stream=vision.stream,
+            stream=vision.stream.model_copy(update={"clients": self.stream_count}),
             server=ServerStatus(
                 uptime_s=(self._real_clock.mono_ms() - self._booted_ms) // 1000,
                 cpu_percent=psutil.cpu_percent(),
@@ -265,7 +267,7 @@ class AppContext:
     # ------------------------------------------------------------------ zones
 
     def active_zone_key(self) -> str:
-        return zone_key(self.selection, self.device_hash, self.pipeline.list_cameras())
+        return zone_key(self.selection, self.device_hash, self._devices(self.selection))
 
     def zones(self, key: str) -> ZoneConfig:
         """Stored shapes for ``key``, on the active recipe's zones (missing ones: ``shape: null``)."""
@@ -352,8 +354,12 @@ class AppContext:
 
     # ------------------------------------------------------------------ camera
 
+    def _devices(self, selection: CameraSelection) -> list[CameraInfo]:
+        """Only ``device`` mode needs them, and asking the OS can be slow on some systems."""
+        return self.pipeline.list_cameras() if selection.mode == "device" else []
+
     def _open_camera(self, selection: CameraSelection) -> None:
-        cameras = self.pipeline.list_cameras()
+        cameras = self._devices(selection)
         self.pipeline.select_source(to_spec(selection, self.config.data_dir, self.config.local_only, cameras))
 
     async def select_camera(self, selection: CameraSelection) -> None:

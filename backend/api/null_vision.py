@@ -1,4 +1,7 @@
-"""``--vision none``: no detections. Browser frames are kept so zones can still be calibrated."""
+"""No detections: ``--vision none``, or real vision that could not start.
+
+Browser frames are kept so zones can still be calibrated.
+"""
 
 from __future__ import annotations
 
@@ -10,8 +13,9 @@ from backend.shared.types import CameraInfo, DetectionFrame, SourceSpec, VisionC
 
 
 class NullVisionPipeline:
-    def __init__(self, config: VisionConfig) -> None:
+    def __init__(self, config: VisionConfig, error: str | None = None) -> None:
         self._config = config
+        self._error = error  # why there is no vision, when it was asked for
         self._spec = SourceSpec(mode="browser")
         self._jpeg: tuple[int, bytes] | None = None
 
@@ -64,6 +68,7 @@ class NullVisionPipeline:
                 model=None,
                 imgsz=self._config.detection.imgsz,
                 device="cpu",
+                error=self._error,
             ),
             stream=StreamStatus(fps=0, clients=0),
         )

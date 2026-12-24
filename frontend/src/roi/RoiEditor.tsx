@@ -24,7 +24,7 @@ export function RoiEditor({ rect }: { rect: Rect | null }) {
   const { api, mock, saveZones } = useController();
   const recipe = useStore((s) => s.recipe);
   const saved = useStore((s) => s.zones);
-  const serverPicture = useStore((s) => !!s.settings && s.settings.camera.mode !== 'browser');
+  const serverPicture = useStore((s) => !!s.camera && s.camera.mode !== 'browser');
   const [zones, setZones] = useState<Zone[]>(() =>
     (recipe?.zones ?? []).map((z) => ({
       id: z.id,

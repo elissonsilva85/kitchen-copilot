@@ -1,6 +1,12 @@
 import { expect, type Page } from '@playwright/test';
 
-/** Deterministic speech: two English and one Portuguese voice; utterances end at once. */
+export interface Spoken {
+  text: string;
+  lang: string;
+  voice: string | null;
+}
+
+/** Deterministic speech: an English and a Portuguese voice; utterances end at once and are logged. */
 export async function fakeSpeech(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const voices = [
@@ -16,9 +22,15 @@ export async function fakeSpeech(page: Page): Promise<void> {
       onerror: (() => void) | null = null;
       constructor(public text: string) {}
     }
+    const spoken: Spoken[] = [];
+    Object.defineProperty(window, 'spoken', { value: spoken });
     const synth = {
       getVoices: () => voices,
-      speak: (u: Utterance) => setTimeout(() => u.onend?.(), 20),
+      speak: (u: Utterance) => {
+        const voice = (u.voice as { lang: string } | null)?.lang ?? null;
+        spoken.push({ text: u.text, lang: u.lang, voice });
+        setTimeout(() => u.onend?.(), 20);
+      },
       cancel: () => {},
       addEventListener: () => {},
       removeEventListener: () => {},
@@ -27,6 +39,9 @@ export async function fakeSpeech(page: Page): Promise<void> {
     Object.defineProperty(window, 'speechSynthesis', { value: synth });
   });
 }
+
+export const spoken = (page: Page): Promise<Spoken[]> =>
+  page.evaluate(() => (window as unknown as { spoken: Spoken[] }).spoken);
 
 export async function open(page: Page, scenario: string, speed = 10): Promise<void> {
   await fakeSpeech(page);

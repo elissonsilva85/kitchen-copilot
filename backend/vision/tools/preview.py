@@ -70,8 +70,8 @@ def draw(image: Image, debug: DebugFrame | None, status: VisionStatus) -> Image:
         f"{inference.fps:.1f} fps p50 {inference.latency_ms_p50:.0f} ms p95 {inference.latency_ms_p95:.0f} ms"
     )
     _text(canvas, hud, 10, 20, (255, 255, 255))
-    if camera.error:
-        _text(canvas, camera.error[:110], 10, 42, (60, 60, 255))
+    if error := camera.error or inference.error:
+        _text(canvas, error[:110], 10, 42, (60, 60, 255))
     return canvas
 
 
@@ -92,7 +92,9 @@ async def run(args: argparse.Namespace) -> None:
         due, reported = time.monotonic(), ""
         while time.monotonic() < end:
             frame, status = pipeline.latest_frame(), pipeline.status()
-            line = f"camera: {status.camera.state} {status.camera.error or ''}".strip()
+            line = (
+                f"camera: {status.camera.state} {status.camera.error or status.inference.error or ''}".strip()
+            )
             if line != reported:
                 print(line)
                 reported = line
