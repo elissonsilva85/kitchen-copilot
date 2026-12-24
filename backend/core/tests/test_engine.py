@@ -279,6 +279,24 @@ def test_skip_step_to_the_end() -> None:
     rejects(k, "invalid_action", "skip_step")
 
 
+def test_taking_a_due_steak_off_completes_the_last_step() -> None:
+    """The UI's "Taken off" button sends skip_step while ``remove`` is pending."""
+    k = move_due()
+    k.run(63, steak(BASTE))
+    assert k.state().steaks[0].pending_action.kind == "remove"  # type: ignore[union-attr]
+    k.act("skip_step")
+    state = k.state()
+    assert k.phase() == "done" and k[1].progress.history[-1].ended_by == "manual"
+    assert {i.step_id: i.status for i in state.checklist}["baste"] == "done"
+    assert state.next_action is None and state.zones[2].steak_count == 0
+    said = len(k.said())
+    k.run(5, steak(BASTE))  # still in the pan for a moment, then gone for good
+    k.run(150)
+    assert k.phase() == "done" and len(k.state().steaks) == 1 and len(k.said()) == said
+    k.act("undo")
+    assert k.phase() == "action_due"
+
+
 def test_restart_step() -> None:
     k = flip_due()
     k.act("restart_step")

@@ -38,3 +38,26 @@ prompts:
     move_now: "Move {steaks} to the {zone} with butter and herbs."
     done: "{steaks} done. Take it off and let it rest."
     done.many: "{steaks} done. Take them off and let them rest."
+  pt-BR:
+    object_label: Bife
+    zone.prep: área de preparo
+    zone.sear: chapa
+    zone.baste: frigideira
+    steaks_seen: "Vejo {count} bifes prontos."
+    steaks_seen.one: "Vejo um bife pronto."
+    step_started.sear_side_1: "{steak} na chapa. Selando o primeiro lado por {duration}."
+    step_started.sear_side_2: "Selando o segundo lado do {steak} por {duration}."
+    step_started.baste: "Regando o {steak} por {duration}. Use a manteiga da frigideira."
+    pre_alert.flip: "{steaks}: virar em {seconds} segundos."
+    pre_alert.move: "{steaks}: mover para a {zone} em {seconds} segundos."
+    pre_alert.remove: "{steaks}: pronto em {seconds} segundos."
+    flip_now: "Vire {the_steaks} agora."
+    flipped: "{steak} virado. Segundo lado, {duration}."
+    move_now: "Mova {the_steaks} para a {zone} com manteiga e ervas."
+    moved: "{steak} foi para a {zone}."
+    reminder.move: "Lembrete: mova {the_steaks} para a {zone}."
+    unexpected_zone: "{steak} está na {zone}. Eu não esperava isso."
+    unexpected_zone.paused: "{steak} está fora do fogo. Tempo pausado."
+    unexpected_zone.skipped: "{steak} foi direto para a {zone}. Algumas etapas foram puladas."
+    done: "{steaks} pronto. Tire do fogo e deixe descansar."
+    done.many: "{steaks} prontos. Tire do fogo e deixe descansar."

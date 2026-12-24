@@ -6,7 +6,7 @@ const UNDO_LABEL_MS = 30_000;
 const tone = { now: 'banner-now', soon: 'banner-soon', info: 'banner-info' };
 
 export function NextActionBanner() {
-  const { markAll, steakAction, undo } = useController();
+  const { markAll, undo } = useController();
   const next = useStore((s) => s.session?.next_action ?? null);
   const transition = useStore((s) => s.transition);
   const [expired, setExpired] = useState<number | null>(null);
@@ -41,10 +41,7 @@ export function NextActionBanner() {
         </button>
       )}
       {now && next.kind === 'remove' && (
-        <button
-          className="btn btn-giant"
-          onClick={() => next.steak_ids.forEach((id) => void steakAction(id, { action: 'skip_step' }))}
-        >
+        <button className="btn btn-giant" onClick={() => void markAll('remove', next.steak_ids)}>
           ✓ Taken off {numbers}
         </button>
       )}

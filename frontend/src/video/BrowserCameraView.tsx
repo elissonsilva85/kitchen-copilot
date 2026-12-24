@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useController } from '../app/context';
 import { useStore } from '../state/store';
 import { deviceHash, FrameUploader, scaledSize, type CapturedFrame } from './frame-uploader';
+import { orientedSize, orientedStyle } from './orientation';
 import type { Size } from './useContentRect';
 
 function cameraProblem(error: unknown): string {
@@ -30,6 +31,10 @@ export function BrowserCameraView({ upload, onSize }: Props) {
   const { reloadZones } = useController();
   const videoRef = useRef<HTMLVideoElement>(null);
   const deviceId = useStore((s) => s.prefs.cameraDeviceId);
+  // The server rotates and mirrors the uploaded frames, and boxes and zones refer to the result:
+  // show the local picture the same way.
+  const rotation = useStore((s) => s.camera?.rotation ?? 0);
+  const mirror = useStore((s) => s.camera?.mirror ?? false);
   const [problem, setProblem] = useState<string | null>(null);
   const [uploadProblem, setUploadProblem] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -88,16 +93,20 @@ export function BrowserCameraView({ upload, onSize }: Props) {
     };
   }, [deviceId, upload, attempt, reloadZones]);
 
-  const report = () => {
+  const report = useCallback(() => {
     const video = videoRef.current;
-    if (video?.videoWidth) onSize({ width: video.videoWidth, height: video.videoHeight });
-  };
+    if (video?.videoWidth) {
+      onSize(orientedSize({ width: video.videoWidth, height: video.videoHeight }, rotation));
+    }
+  }, [onSize, rotation]);
+  useEffect(report, [report]);
 
   return (
-    <>
+    <div className="absolute inset-0" style={{ containerType: 'size' }}>
       <video
         ref={videoRef}
-        className="video-source h-full w-full object-contain"
+        className="video-source absolute top-1/2 left-1/2 max-w-none object-contain"
+        style={orientedStyle(rotation, mirror)}
         muted
         playsInline
         autoPlay
@@ -115,6 +124,6 @@ export function BrowserCameraView({ upload, onSize }: Props) {
           )}
         </div>
       )}
-    </>
+    </div>
   );
 }

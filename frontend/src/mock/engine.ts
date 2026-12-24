@@ -182,7 +182,10 @@ export class MockEngine {
         break;
       }
       case 'skip_step':
-        this.complete(s, 'skipped');
+        this.complete(
+          s,
+          s.dueSince !== null && this.step(s).on_complete?.action === 'remove' ? 'manual' : 'skipped',
+        );
         break;
       case 'restart_step':
         this.remember(s);
@@ -764,6 +767,7 @@ export class MockEngine {
         model: 'mock',
         imgsz: 640,
         device: 'cpu',
+        error: null,
       },
       stream: { fps: on ? 30 : 0, clients: 1 },
       server: { uptime_s: Math.floor((this.now_ - EPOCH_MS) / 1000), cpu_percent: null },

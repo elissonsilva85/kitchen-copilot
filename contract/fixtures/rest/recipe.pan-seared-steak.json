@@ -104,6 +104,7 @@
     }
   ],
   "locales": [
-    "en-US"
+    "en-US",
+    "pt-BR"
   ]
 }

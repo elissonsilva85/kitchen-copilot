@@ -20,7 +20,8 @@
       "latency_ms_p95": 240,
       "model": "yolov8s-worldv2",
       "imgsz": 640,
-      "device": "cpu"
+      "device": "cpu",
+      "error": null
     },
     "stream": {
       "fps": 29.5,

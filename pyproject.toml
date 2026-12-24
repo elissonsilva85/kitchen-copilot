@@ -31,9 +31,10 @@ dependencies = [
 
 [project.optional-dependencies]
 # Real computer vision. CPU-only torch wheels by default (see [tool.uv.sources]).
+# CLIP isn't listed: it's only on GitHub (the PyPI package "clip" is something else) and only needed for
+# prompts outside the bundled vocabulary. See docs/ARCHITECTURE.md → "Detector prompts".
 vision = [
     "ultralytics>=8.4,<9",
-    "supervision>=0.25",
     "opencv-python>=4.10",
     "cv2-enumerate-cameras>=1.1",
     "torch>=2.5",
@@ -105,5 +106,5 @@ packages = ["backend.shared", "backend.core", "backend.api"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["shapely.*", "scipy.*", "ulid.*", "cv2.*", "ultralytics.*", "supervision.*", "cv2_enumerate_cameras.*"]
+module = ["shapely.*", "scipy.*", "ulid.*", "cv2.*", "ultralytics.*", "cv2_enumerate_cameras.*"]
 ignore_missing_imports = true

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type {
   AudioEvent,
+  CameraSelection,
   DomainEvent,
   Hello,
   Recipe,
@@ -42,6 +43,8 @@ export interface Store {
   session: SessionState | null;
   status: SystemStatus | null;
   settings: Settings | null;
+  /** The source in use. `settings.camera` is only the saved one (the simulator uses its own). */
+  camera: CameraSelection | null;
   recipe: Recipe | null;
   zones: ZoneConfig | null;
   captions: Caption[];
@@ -70,6 +73,7 @@ export const useStore = create<Store>()((set, get) => ({
   session: null,
   status: null,
   settings: null,
+  camera: null,
   recipe: null,
   zones: null,
   captions: [],

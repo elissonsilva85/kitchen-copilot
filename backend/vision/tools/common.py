@@ -125,7 +125,7 @@ async def wait_for_detector(pipeline: VisionPipelineImpl, timeout_s: float = 600
     """Loading can include a first-time download. Raises ``SystemExit`` if it can't work."""
     deadline = time.monotonic() + timeout_s
     while pipeline.status().inference.model is None:
-        error = pipeline.status().camera.error
+        error = pipeline.status().inference.error
         if error or time.monotonic() > deadline:
             raise SystemExit(f"error: {error or 'the detector did not load in time'}")
         await asyncio.sleep(0.05)

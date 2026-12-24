@@ -1,4 +1,5 @@
 import { ACK_TIMEOUT_MS, deviceHash, encodeFrame, FrameUploader, scaledSize } from './frame-uploader';
+import { orientedSize, orientedStyle } from './orientation';
 import { contentRect, toNorm, toPx } from './useContentRect';
 
 it('computes letterbox and pillarbox rects', () => {
@@ -18,6 +19,18 @@ it('computes letterbox and pillarbox rects', () => {
   expect(contentRect({ width: 0, height: 10 }, { width: 1, height: 1 }).width).toBe(0);
   const size = { width: 800, height: 450 };
   expect(toNorm(...toPx(0.25, 0.5, size), size)).toEqual([0.25, 0.5]);
+});
+
+it('orients the local picture like the server: rotate clockwise, then mirror', () => {
+  const size = { width: 1280, height: 720 };
+  expect(orientedSize(size, 180)).toEqual(size);
+  expect(orientedSize(size, 90)).toEqual({ width: 720, height: 1280 });
+  expect(orientedStyle(0, false)).toMatchObject({ width: '100cqw', height: '100cqh' });
+  expect(orientedStyle(270, true)).toEqual({
+    width: '100cqh',
+    height: '100cqw',
+    transform: 'translate(-50%, -50%) scaleX(-1) rotate(270deg)', // the rightmost one applies first
+  });
 });
 
 it('encodes the ingest frame byte layout', () => {

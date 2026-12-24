@@ -351,13 +351,15 @@ def test_audio_test_validates_the_locale(client: TestClient) -> None:
     expect_error(client.post("/api/audio/test", json={"locale": "nope!"}), 422, "validation_error")
 
 
+@pytest.mark.parametrize("error", [RuntimeError, ImportError])  # no vision extra, broken native library
 def test_real_vision_unavailable_degrades_instead_of_crashing(
-    make_client: ClientFactory, monkeypatch: pytest.MonkeyPatch
+    make_client: ClientFactory, monkeypatch: pytest.MonkeyPatch, error: type[Exception]
 ) -> None:
     def unavailable(*_: object) -> None:
-        raise NotImplementedError("no vision here")
+        raise error("Install it with: uv sync --extra vision")
 
     monkeypatch.setattr("backend.vision.create_pipeline", unavailable)
     client = make_client(vision="real")
     health = client.get("/api/health").json()
     assert (health["status"], health["vision"]) == ("degraded", "none")
+    assert "uv sync --extra vision" in (context(client).status().inference.error or "")

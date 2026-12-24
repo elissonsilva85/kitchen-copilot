@@ -11,7 +11,7 @@ import { useContentRect, type Size } from './useContentRect';
 export function VideoStage({ cameraApplied }: { cameraApplied: boolean }) {
   const { mock } = useController();
   const container = useRef<HTMLDivElement>(null);
-  const mode = useStore((s) => s.settings?.camera.mode);
+  const mode = useStore((s) => s.camera?.mode);
   const calibrating = useStore((s) => s.calibrating);
   // The in-app mock draws its own kitchen until you explicitly pick a browser camera.
   const source = mock

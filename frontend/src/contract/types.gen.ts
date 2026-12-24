@@ -726,6 +726,7 @@ export interface InferenceStatus {
   model: string | null;
   imgsz: number;
   device: 'cpu' | 'cuda' | 'mps' | 'openvino' | 'onnx';
+  error: string | null;
 }
 /**
  * This interface was referenced by `ContractIndex`'s JSON-Schema

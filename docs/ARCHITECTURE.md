@@ -125,7 +125,20 @@ NVIDIA GPU, replace the `pytorch-cpu` index in `pyproject.toml` (`[[tool.uv.inde
 the matching CUDA index (e.g. `https://download.pytorch.org/whl/cu128`) in your local checkout and
 run `uv sync --extra vision`. Apple Silicon uses the default PyPI wheels (MPS) automatically.
 
-## 9. Licensing
+## 9. Detector prompts
+
+YOLO-World finds whatever its text prompts describe. Embeddings for the default prompts and some common
+foods are bundled, so nothing else has to be installed. A prompt outside that vocabulary needs the CLIP text
+encoder. It isn't in the `vision` extra because it's only published on GitHub (the PyPI package named
+`clip` is something else). Install it by hand; when it's missing, `inference.error` shows the exact command:
+
+```bash
+uv pip install git+https://github.com/ultralytics/CLIP.git@25968bb5a14158f9f76beef10621946a54195a18
+```
+
+`uv sync` removes it again, so repeat the command after syncing.
+
+## 10. Licensing
 
 kitchen-copilot is licensed under the **GNU AGPL-3.0** (`AGPL-3.0-only`), the same license as
 Ultralytics, which the vision pipeline uses. If you run a modified version as a network service,

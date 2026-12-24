@@ -63,11 +63,13 @@ export function createController(deps: ControllerDeps) {
     const settings = await run(() => api.getSettings());
     if (!settings) return;
     store.setState({ settings });
-    const [recipe, zones] = await Promise.all([
+    // The camera goes last: it starts the browser upload, which reloads the zones for its own key.
+    const [recipe, zones, camera] = await Promise.all([
       run(() => api.getRecipe(settings.recipe_id)),
       run(() => api.getZones()),
+      run(() => api.getCamera()),
     ]);
-    store.setState({ recipe, zones });
+    store.setState({ recipe, zones, camera: camera?.selection ?? null });
   }
 
   async function reloadZones() {
@@ -117,7 +119,7 @@ export function createController(deps: ControllerDeps) {
     sessionRequest(() => api.steakAction(id, action));
 
   /** One tap for every steak waiting on the same action, in order. */
-  async function markAll(kind: 'flip' | 'move', ids: string[]) {
+  async function markAll(kind: 'flip' | 'move' | 'remove', ids: string[]) {
     for (const id of ids) {
       const steak = store.getState().session?.steaks.find((s) => s.id === id);
       const pending = steak?.pending_action;
@@ -125,7 +127,9 @@ export function createController(deps: ControllerDeps) {
       const action: SteakActionRequest =
         kind === 'flip'
           ? { action: 'mark_flipped' }
-          : { action: 'mark_moved', to_zone_id: pending.to_zone_id! };
+          : kind === 'remove'
+            ? { action: 'skip_step' } // confirms the pending "remove" (contract §2.3 #9)
+            : { action: 'mark_moved', to_zone_id: pending.to_zone_id! };
       if (!(await steakAction(id, action))) break;
     }
   }

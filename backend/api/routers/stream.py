@@ -10,6 +10,7 @@ from fastapi.responses import StreamingResponse
 
 from backend.api.deps import AppContext, Ctx
 from backend.api.errors import ApiException
+from backend.shared.types import SourceError
 
 router = APIRouter(tags=["video"])
 
@@ -54,6 +55,8 @@ async def mjpeg(ctx: AppContext, request: Request) -> AsyncIterator[bytes]:
                     last_id, jpeg = await ctx.pipeline.next_jpeg(last_id)
             except TimeoutError:
                 continue
+            except SourceError:  # the pipeline stopped: end the response
+                return
             yield (
                 b"--frame\r\nContent-Type: image/jpeg\r\nContent-Length: %d\r\n\r\n" % len(jpeg)
                 + jpeg

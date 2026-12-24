@@ -125,6 +125,7 @@ class SimulatedVisionPipeline:
                 model="sim",
                 imgsz=self._config.detection.imgsz,
                 device="cpu",
+                error=None,
             ),
             stream=StreamStatus(fps=fps if self._stream_clients else 0.0, clients=self._stream_clients),
         )
