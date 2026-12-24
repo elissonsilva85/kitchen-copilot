@@ -30,7 +30,7 @@ export function StatusBar({ onSettings, onHelp }: { onSettings: () => void; onHe
 
   return (
     <header className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border bg-surface px-3 py-1">
-      <h1 className="text-xl font-bold">kitchen-copilot</h1>
+      <h1 className="text-xl font-bold">Kitchen Copilot</h1>
       <span data-testid="connection" role="status" className={color}>
         {icon} {label}
       </span>
