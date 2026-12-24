@@ -1,5 +1,10 @@
 # kitchen-copilot
 
+## ▶️ [Live Interactive Demo](https://elissonsilva85.github.io/kitchen-copilot/)
+
+Watch a simulated cook in your browser and hear it call out each flip. Nothing to install, no backend, no
+camera. Press **Start cooking**.
+
 **A 100% local AI cooking assistant.** Point a camera at your stove, draw where the cutting board,
 the griddle and the pan are, and kitchen-copilot tracks every piece of food, times each one
 separately, and tells you out loud when to flip, when to move it, and what comes next.

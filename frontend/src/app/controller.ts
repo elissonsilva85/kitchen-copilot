@@ -79,6 +79,10 @@ export function createController(deps: ControllerDeps) {
 
   function start() {
     const offs = [
+      deps.mock?.onRestart(() => {
+        queue.reset();
+        store.setState({ captions: [], transition: null });
+      }) ?? (() => {}),
       transport.onStatus((connection) => {
         store.setState({ connection });
         if (connection === 'open') void loadSetup();

@@ -2,13 +2,17 @@ import { useEffect, useState } from 'react';
 import type { MockDriver } from './driver';
 import { SCENARIOS } from './scenarios';
 
-export function DevPanel({ driver }: { driver: MockDriver }) {
+export function DevPanel({ driver, defaultOpen }: { driver: MockDriver; defaultOpen: boolean }) {
   const [, setTick] = useState(0);
   useEffect(() => driver.onChange(() => setTick((n) => n + 1)), [driver]);
   const engine = driver.backend.engine;
   const refresh = () => setTick((n) => n + 1);
   return (
-    <details className="border-t border-border bg-surface px-3 text-sm" data-testid="dev-panel">
+    <details
+      className="border-y border-border bg-surface px-3 text-sm"
+      data-testid="dev-panel"
+      open={defaultOpen}
+    >
       <summary className="cursor-pointer py-1 text-muted">
         Mock mode · {driver.scenarioId} · {driver.speed}× · t={Math.floor(engine.runSeconds)}s
       </summary>

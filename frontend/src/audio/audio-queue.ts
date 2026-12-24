@@ -55,6 +55,13 @@ export class AudioQueue {
     this.deps.engine.cancel();
   }
 
+  /** Drop the queue and the dedupe memory: the server that issued those ids is gone. */
+  reset(): void {
+    this.clear();
+    this.seenIds.clear();
+    this.seenKeys.clear();
+  }
+
   private async next(): Promise<void> {
     if (this.current) return;
     let event = this.queue.shift();

@@ -124,3 +124,23 @@ it('picks a voice by the event locale with fallbacks', () => {
   expect(pickVoice(voices.slice(0, 1), 'pt-BR', null)?.uri).toBe('us');
   expect(splitSentences('Flip now. Then move!')).toEqual(['Flip now.', 'Then move!']);
 });
+
+test('automatic voice prefers Natural/Neural, then Google, then the default, within the locale', () => {
+  const voice = (uri: string, name: string, lang = 'en-US', isDefault = false): Voice => ({
+    uri,
+    name,
+    lang,
+    isDefault,
+  });
+  const voices = [
+    voice('plain', 'Microsoft David'),
+    voice('default', 'Microsoft Zira', 'en-US', true),
+    voice('google', 'Google US English'),
+    voice('natural', 'Microsoft Aria Online (Natural)'),
+    voice('gb', 'Microsoft Sonia Neural', 'en-GB'),
+  ];
+  expect(pickVoice(voices, 'en-US', null)?.uri).toBe('natural');
+  expect(pickVoice(voices, 'en-US', 'plain')?.uri).toBe('plain');
+  expect(pickVoice(voices.slice(0, 3), 'en-US', null)?.uri).toBe('google');
+  expect(pickVoice(voices.slice(0, 2), 'en-US', null)?.uri).toBe('default');
+});

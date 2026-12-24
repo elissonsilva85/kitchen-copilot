@@ -65,10 +65,15 @@ export function drawZones(
     ctx.lineWidth = 2;
     ctx.stroke();
     const [x, y] = zone.shape.points[0]!;
-    ctx.fillStyle = color;
     ctx.font = `600 14px ${FONT}`;
     ctx.textBaseline = 'top';
-    ctx.fillText(zone.label, x * size.width + 6, y * size.height + 4);
+    const [left, top] = [x * size.width + 4, y * size.height + 4];
+    ctx.fillStyle = 'rgba(11, 13, 16, 0.8)';
+    ctx.beginPath();
+    ctx.roundRect(left, top, ctx.measureText(zone.label).width + 16, 22, 11);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(zone.label, left + 8, top + 4);
   }
 }
 

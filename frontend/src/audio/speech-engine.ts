@@ -30,16 +30,22 @@ export function voicesForLanguage(voices: Voice[], lang: string): Voice[] {
   return voices.filter((v) => normalize(v.lang).split('-')[0] === prefix);
 }
 
-/** User's choice for the language, else exact lang, else same language, else browser default. */
+/** Lower is better: neural voices, then Google's, then the browser default. */
+function quality(voice: Voice): number {
+  if (/natural|neural/i.test(voice.name)) return 0;
+  if (/google/i.test(voice.name)) return 1;
+  return voice.isDefault ? 2 : 3;
+}
+
+/**
+ * User's choice for the language, else the best voice with the exact lang, else the best of the same
+ * language, else the browser default.
+ */
 export function pickVoice(voices: Voice[], lang: string, preferred: string | null): Voice | null {
   const family = voicesForLanguage(voices, lang);
-  return (
-    family.find((v) => v.uri === preferred) ??
-    family.find((v) => normalize(v.lang) === normalize(lang)) ??
-    family[0] ??
-    voices.find((v) => v.isDefault) ??
-    null
-  );
+  const exact = family.filter((v) => normalize(v.lang) === normalize(lang));
+  const [best] = [...(exact.length ? exact : family)].sort((a, b) => quality(a) - quality(b));
+  return family.find((v) => v.uri === preferred) ?? best ?? voices.find((v) => v.isDefault) ?? null;
 }
 
 /** Short chunks avoid Chrome cutting utterances off after ~15 s. */

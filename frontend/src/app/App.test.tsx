@@ -98,4 +98,7 @@ it('chooses mock mode from the URL or the environment', () => {
   });
   expect(detectMode('', { MODE: 'mock' }).scenario).toBe('two-steaks');
   expect(detectMode('', { MODE: 'production', VITE_MOCK: '1' }).scenario).toBe('two-steaks');
+  const demo = { MODE: 'production', VITE_DEMO_MODE: 'true' };
+  expect(detectMode('', demo)).toEqual({ scenario: 'two-steaks', speed: 2 });
+  expect(detectMode('?mock=reconnect&speed=1', demo)).toEqual({ scenario: 'reconnect', speed: 1 });
 });

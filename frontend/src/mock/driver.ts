@@ -16,6 +16,7 @@ export class MockDriver implements RealtimeTransport {
   private readonly messages = new Emitter<ServerMessage>();
   private readonly statuses = new Emitter<ConnectionStatus>();
   private readonly changes = new Emitter<void>();
+  private readonly restarts = new Emitter<void>();
   private seq = 0;
   private ticks = 0;
   private timer: ReturnType<typeof setInterval> | undefined;
@@ -48,6 +49,8 @@ export class MockDriver implements RealtimeTransport {
   onGap = () => () => {};
   /** DevPanel re-render hook. */
   onChange = this.changes.on;
+  /** A new mock server replaced the old one: its clock and ids start over. */
+  onRestart = this.restarts.on;
 
   setSpeed(speed: number): void {
     this.speed = speed;
@@ -77,6 +80,9 @@ export class MockDriver implements RealtimeTransport {
 
   setScenario(id: string): void {
     this.backend = this.createBackend(id);
+    this.lastAudio = null;
+    this.droppedForMs = 0;
+    this.restarts.emit();
     this.open();
   }
 

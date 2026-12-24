@@ -4,18 +4,24 @@ import { WebSpeechEngine } from '../audio/web-speech-engine';
 import { setVirtualClock } from '../state/clock';
 import { WebSocketTransport } from '../transport/ws-transport';
 import { createController, type ControllerDeps } from './controller';
+import { DEMO_SPEED } from './demo';
 
 export interface Mode {
   scenario: string | null;
   speed: number;
 }
 
-export function detectMode(search: string, env: { MODE: string; VITE_MOCK?: string }): Mode {
+export function detectMode(
+  search: string,
+  env: { MODE: string; VITE_MOCK?: string; VITE_DEMO_MODE?: string },
+): Mode {
   const params = new URLSearchParams(search);
-  const forced = env.MODE === 'mock' || env.VITE_MOCK === '1';
+  const demo = env.VITE_DEMO_MODE === 'true';
+  const forced = demo || env.MODE === 'mock' || env.VITE_MOCK === '1';
+  const fallbackSpeed = demo ? DEMO_SPEED : 1;
   const scenario = params.get('mock') ?? (forced ? 'two-steaks' : null);
-  const speed = Number(params.get('speed') ?? 1);
-  return { scenario: scenario === '' ? 'two-steaks' : scenario, speed: speed > 0 ? speed : 1 };
+  const speed = Number(params.get('speed') ?? fallbackSpeed);
+  return { scenario: scenario === '' ? 'two-steaks' : scenario, speed: speed > 0 ? speed : fallbackSpeed };
 }
 
 export async function createApp({ scenario, speed }: Mode) {

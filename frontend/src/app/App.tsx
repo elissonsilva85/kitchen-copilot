@@ -11,6 +11,8 @@ import { PROTOCOL_MAJOR, useStore } from '../state/store';
 import { VideoStage } from '../video/VideoStage';
 import { ControllerContext } from './context';
 import type { Controller } from './controller';
+import { DEMO_MODE } from './demo';
+import { DemoBanner } from './DemoBanner';
 import { installShortcuts, SHORTCUTS } from './shortcuts';
 import { installWakeLock } from './wake-lock';
 
@@ -42,10 +44,18 @@ export function App({ controller }: { controller: Controller }) {
     document.documentElement.dataset.theme = theme;
   }, [theme]);
 
+  const devPanel = controller.mock && <DevPanel driver={controller.mock} defaultOpen={DEMO_MODE} />;
+
   return (
     <ControllerContext.Provider value={controller}>
       <div className="flex min-h-full flex-col lg:h-full">
         <StatusBar onSettings={() => setSettings(true)} onHelp={() => setHelp(true)} />
+        {DEMO_MODE && (
+          <>
+            <DemoBanner />
+            {devPanel}
+          </>
+        )}
         <main className="flex flex-1 flex-col lg:min-h-0 lg:flex-row">
           <div className="aspect-video lg:aspect-auto lg:w-3/4">
             <VideoStage cameraApplied={cameraApplied} />
@@ -57,7 +67,7 @@ export function App({ controller }: { controller: Controller }) {
             <CaptionsLog />
           </aside>
         </main>
-        {controller.mock && <DevPanel driver={controller.mock} />}
+        {!DEMO_MODE && devPanel}
       </div>
       {settings && (
         <ControlsDrawer onClose={() => setSettings(false)} onCameraApplied={() => setCameraApplied(true)} />
