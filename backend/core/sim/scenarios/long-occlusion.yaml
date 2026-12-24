@@ -1,0 +1,10 @@
+name: long-occlusion
+description: "A hand rests over the steak for 60 s, across the moment the flip becomes due."
+duration_s: 210
+objects:
+  - id: a
+    keyframes:
+      - { t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 4, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 5, bbox: [0.40, 0.30, 0.11, 0.09] }
+    dropouts: [{ t: 120, dur: 60, cause: hand }]

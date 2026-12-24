@@ -1,0 +1,10 @@
+name: camera-loss
+description: "No frames for 60 s, across the moment the flip becomes due."
+duration_s: 210
+objects:
+  - id: a
+    keyframes:
+      - { t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 4, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 5, bbox: [0.40, 0.30, 0.11, 0.09] }
+camera_loss: [{ t: 120, dur: 60 }]

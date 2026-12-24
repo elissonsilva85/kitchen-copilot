@@ -1,0 +1,25 @@
+name: two-steaks
+description: "Happy path: two steaks through every step, flipped with a hand, 4 s apart."
+duration_s: 420
+objects:
+  - id: a
+    keyframes:
+      - { t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 8, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 10, bbox: [0.37, 0.25, 0.11, 0.09] }
+      - { t: 319, bbox: [0.37, 0.25, 0.11, 0.09] }
+      - { t: 321, bbox: [0.72, 0.30, 0.11, 0.09] }
+    until: 388
+    dropouts: [{ t: 163, dur: 3, cause: hand }]
+    appearance: [{ t: 0, brown: 0.1 }, { t: 164, brown: 0.7 }]
+  - id: b
+    keyframes:
+      - { t: 0, bbox: [0.17, 0.62, 0.10, 0.09] }
+      - { t: 12, bbox: [0.17, 0.62, 0.10, 0.09] }
+      - { t: 14, bbox: [0.52, 0.25, 0.11, 0.09] }
+      - { t: 324, bbox: [0.52, 0.25, 0.11, 0.09] }
+      - { t: 326, bbox: [0.85, 0.30, 0.11, 0.09] }
+    until: 393
+    dropouts: [{ t: 167, dur: 3, cause: tongs }]
+    appearance: [{ t: 0, brown: 0.1 }, { t: 168, brown: 0.7 }]
+noise: { seed: 7, jitter: 0.004, miss_rate: 0.03 }

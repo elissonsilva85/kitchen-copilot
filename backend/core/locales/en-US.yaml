@@ -1,0 +1,39 @@
+# Generic voice messages and formatting rules. Recipe prompts take precedence.
+format:
+  pair: " and "          # "#1 and #2"
+  separator: ", "        # "#1, #2 and #3"
+  last: " and "
+  article: ""            # put before each item by {the_steaks}
+  minute: { one: "{n} minute", other: "{n} minutes" }
+  second: { one: "{n} second", other: "{n} seconds" }
+  duration_join: " "
+
+messages:
+  session_started: "Session started. Place the food on the heat when you are ready."
+  zones_missing: "Please set up the zones first."
+  steaks_seen: "I see {count} items ready."
+  steaks_seen.one: "I see one item ready."
+  step_started: "{steak}: timer started, {duration}."
+  pre_alert: "{steaks}: next action in {seconds} seconds."
+  pre_alert.flip: "{steaks}: flip in {seconds} seconds."
+  pre_alert.move: "{steaks}: move to the {zone} in {seconds} seconds."
+  pre_alert.remove: "{steaks}: done in {seconds} seconds."
+  flip_now: "Flip {steaks} now."
+  flipped: "{steak} flipped. {duration} to go."
+  move_now: "Move {steaks} to the {zone}."
+  moved: "{steak} moved to the {zone}."
+  done: "{steaks} done. Take it off the heat."
+  done.many: "{steaks} done. Take them off the heat."
+  reminder: "Reminder: {steaks} needs attention."
+  reminder.flip: "Reminder: flip {steaks}."
+  reminder.move: "Reminder: move {steaks} to the {zone}."
+  reminder.remove: "Reminder: take {steaks} off the heat."
+  lost: "I lost sight of {steak}. Its timer keeps running."
+  found: "I can see {steak} again."
+  unexpected_zone: "{steak} is in the {zone}. I did not expect it there."
+  unexpected_zone.paused: "{steak} is off the heat. Timer paused."
+  unexpected_zone.skipped: "{steak} went straight to the {zone}. Some steps were skipped."
+  camera_lost: "I lost the camera. Timers keep running."
+  camera_restored: "The camera is back."
+  scene_degraded: "I can't see clearly. Timers keep running."
+  test: "This is a voice test."

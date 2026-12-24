@@ -1,0 +1,9 @@
+name: false-positives
+description: "One real steak among one-frame flickers and a board outside every zone."
+duration_s: 90
+objects:
+  - id: a
+    keyframes: [{ t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }]
+  - id: board
+    keyframes: [{ t: 0, bbox: [0.05, 0.10, 0.12, 0.10] }]
+noise: { seed: 11, jitter: 0.003, false_positive_rate: 0.15 }

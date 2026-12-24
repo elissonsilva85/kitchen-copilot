@@ -1,0 +1,16 @@
+name: id-switch
+description: "The tracker renames both steaks at 60 s, then swaps their IDs at 90 s."
+duration_s: 120
+objects:
+  - id: a
+    keyframes:
+      - { t: 0, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 4, bbox: [0.05, 0.62, 0.10, 0.09] }
+      - { t: 5, bbox: [0.37, 0.25, 0.11, 0.09] }
+  - id: b
+    keyframes:
+      - { t: 0, bbox: [0.17, 0.62, 0.10, 0.09] }
+      - { t: 14, bbox: [0.17, 0.62, 0.10, 0.09] }
+      - { t: 15, bbox: [0.52, 0.55, 0.11, 0.09] }
+id_swaps: [{ t: 90, objects: [a, b] }]
+noise: { seed: 3, jitter: 0.003, id_switch_at: [60] }
