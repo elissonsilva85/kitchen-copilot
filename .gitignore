@@ -48,6 +48,5 @@ Thumbs.db
 .claude/settings.local.json
 
 # --- Local helper scripts ---
-/run.sh
-/preview.sh
-/demo.sh
+*.sh
+*.ps1
