@@ -90,14 +90,11 @@ needs about 0.5 GB of RAM. The public demo and Mock Mode always use the browser'
 
 ### If steaks aren't detected
 
-A steak starts being tracked at a confidence of 0.30. In a few test photos the stock YOLO-World model often
-scored lower than that. Better light and a closer, steeper view help. You can also lower the threshold
-(expect more false detections):
-
-```bash
-curl -X PATCH http://localhost:8000/api/settings -H 'Content-Type: application/json' \
-  -d '{"detection": {"conf_new": 0.15}}'
-```
+A steak starts being tracked at a confidence of 0.05. That's deliberately low, because the stock YOLO-World
+model often gives real steaks low scores. Better light and a steeper view help. Don't go too close: a box
+covering more than 20% of the picture is ignored (`detection.max_area`). If other things are
+picked up as steaks, raise it in **Settings → Camera → Detection confidence**. A value you've changed is
+saved on the server and wins over the default.
 
 ### Windows + WSL2
 

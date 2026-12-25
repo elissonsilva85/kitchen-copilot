@@ -39,7 +39,9 @@ _VELOCITY_STD = 0.60  # per sqrt(second)
 
 @dataclass(frozen=True, slots=True)
 class TrackerParams:
-    conf_new: float = 0.30  # high/low split, and the score needed to start a track
+    # High/low split, and the score needed to start a track. At the default it equals the filters'
+    # conf_keep, so nothing is "low" until it's raised.
+    conf_new: float = 0.05
     buffer_s: float = 5.0  # how long a lost track can be recovered under the same ID
     min_hits: int = 3  # consecutive frames before a track is confirmed (and emitted)
     match_iou: float = 0.20  # first association, high scores

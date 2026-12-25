@@ -7,6 +7,8 @@ from backend.vision.tests.helpers import raw
 from backend.vision.tracking import ByteTracker, TrackerParams
 
 STEP = 250  # ms between frames at 4 FPS
+# A high/low split above the default, where the two differ and there is something to test.
+SPLIT = TrackerParams(conf_new=0.30)
 
 
 def run(
@@ -26,13 +28,17 @@ def test_one_and_two_frame_flickers_never_become_tracks() -> None:
 
 def test_low_scores_never_start_a_track_but_keep_one_alive() -> None:
     low = [raw(0.4, 0.4, score=0.08)]
-    assert run(ByteTracker(), [low] * 8) == [[]] * 8
-    assert run(ByteTracker(), [[raw(0.4, 0.4)]] * 3 + [low] * 8)[3:] == [[1]] * 8
+    assert run(ByteTracker(SPLIT), [low] * 8) == [[]] * 8
+    assert run(ByteTracker(SPLIT), [[raw(0.4, 0.4)]] * 3 + [low] * 8)[3:] == [[1]] * 8
 
 
 def test_a_score_hovering_around_the_threshold_still_confirms() -> None:
     scores = [0.32, 0.27, 0.33, 0.28, 0.31]
-    assert run(ByteTracker(), [[raw(0.4, 0.4, score=s)] for s in scores])[-1] == [1]
+    assert run(ByteTracker(SPLIT), [[raw(0.4, 0.4, score=s)] for s in scores])[-1] == [1]
+
+
+def test_by_default_a_weak_detection_starts_a_track() -> None:
+    assert run(ByteTracker(), [[raw(0.4, 0.4, score=0.06)]] * 3)[-1] == [1]
 
 
 def test_jitter_keeps_the_id() -> None:

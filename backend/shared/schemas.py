@@ -745,7 +745,7 @@ class DetectionSettings(ContractModel):
     target_prompts: Annotated[list[str], Field(min_length=1)] = ["steak", "raw steak", "seared steak"]
     occluder_prompts: list[str] = ["hand", "tongs", "spatula"]
     distractor_prompts: list[str] = ["frying pan", "plate"]
-    conf_new: Annotated[float, Field(ge=0.0, le=1.0)] = 0.30
+    conf_new: Annotated[float, Field(ge=0.0, le=1.0)] = 0.05
     conf_keep: Annotated[float, Field(ge=0.0, le=1.0)] = 0.05
     min_area: Annotated[float, Field(ge=0.0, le=1.0)] = 0.002
     max_area: Annotated[float, Field(ge=0.0, le=1.0)] = 0.20

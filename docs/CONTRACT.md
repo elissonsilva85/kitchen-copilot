@@ -282,7 +282,7 @@ Zone IDs must equal the active recipe's zone IDs (422 `zones_invalid`). A zone w
     "target_prompts": ["steak", "raw steak", "seared steak"],
     "occluder_prompts": ["hand", "tongs", "spatula"],
     "distractor_prompts": ["frying pan", "plate"],
-    "conf_new": 0.30, "conf_keep": 0.05, "min_area": 0.002, "max_area": 0.20,
+    "conf_new": 0.05, "conf_keep": 0.05, "min_area": 0.002, "max_area": 0.20,
     "inference_fps": 4, "imgsz": 640
   },
   "tracking": {

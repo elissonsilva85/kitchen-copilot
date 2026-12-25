@@ -332,4 +332,4 @@ async def test_blank_prompts_keep_the_last_good_detector() -> None:
 
 def test_default_settings_are_what_the_contract_says() -> None:
     d = DetectionSettings()
-    assert (d.conf_new, d.conf_keep, d.inference_fps, d.imgsz) == (0.30, 0.05, 4, 640)
+    assert (d.conf_new, d.conf_keep, d.inference_fps, d.imgsz) == (0.05, 0.05, 4, 640)

@@ -929,7 +929,7 @@
           "type": "array"
         },
         "conf_new": {
-          "default": 0.3,
+          "default": 0.05,
           "maximum": 1.0,
           "minimum": 0.0,
           "type": "number"

@@ -28,7 +28,7 @@
       "frying pan",
       "plate"
     ],
-    "conf_new": 0.3,
+    "conf_new": 0.05,
     "conf_keep": 0.05,
     "min_area": 0.002,
     "max_area": 0.2,

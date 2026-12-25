@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AudioSettings } from '../audio/AudioSettings';
 import { useStore } from '../state/store';
 import { CameraSelector } from './CameraSelector';
+import { DetectionConfidence } from './DetectionConfidence';
 import { TimerPresets } from './TimerPresets';
 
 const TABS = ['Camera', 'Timers', 'Audio'] as const;
@@ -43,7 +44,12 @@ export function ControlsDrawer({
           Close
         </button>
       </div>
-      {tab === 'Camera' && <CameraSelector onApplied={onCameraApplied} />}
+      {tab === 'Camera' && (
+        <>
+          <CameraSelector onApplied={onCameraApplied} />
+          <DetectionConfidence />
+        </>
+      )}
       {tab === 'Timers' && <TimerPresets />}
       {tab === 'Audio' && <AudioSettings />}
       <label className="btn mt-auto">
